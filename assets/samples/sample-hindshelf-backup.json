@@ -1,0 +1,2341 @@
+{
+ "format": "ai-chat-vault-backup",
+ "version": 1,
+ "exportedAt": 1796212800000,
+ "folders": [
+  {
+   "id": "f-client",
+   "name": "Client work",
+   "createdAt": 1767700920000
+  },
+  {
+   "id": "f-side",
+   "name": "Side projects",
+   "createdAt": 1770292920000
+  },
+  {
+   "id": "f-research",
+   "name": "Research",
+   "createdAt": 1772020920000
+  }
+ ],
+ "conversations": [
+  {
+   "id": "claude:6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001",
+   "assistant": "claude",
+   "externalId": "6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001",
+   "title": "Fix Docker Compose networking between api and db",
+   "url": "https://claude.ai/chat/6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001",
+   "createdAt": 1795780920000,
+   "updatedAt": 1796212800000,
+   "savedAt": 1796212920000,
+   "messageCount": 4,
+   "folderId": "f-side",
+   "tags": [
+    "docker",
+    "devops"
+   ],
+   "pinned": true,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001#0",
+     "conversationId": "claude:6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001",
+     "index": 0,
+     "role": "user",
+     "content": "Why can’t my api container reach the db container? They’re both in the same compose file, but I get “connection refused” on localhost:5432.",
+     "createdAt": 1795780920000
+    },
+    {
+     "id": "claude:6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001#1",
+     "conversationId": "claude:6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001",
+     "index": 1,
+     "role": "assistant",
+     "content": "Inside a container, `localhost` is the container itself, not your machine and not its neighbours. Docker Compose gives every service a hostname equal to its service name, but only on a network the services share.\n\nThree things to check:\n\n1. Point the api at `db:5432`, not `localhost:5432`.\n2. Make sure both services join the same **network**.\n3. Don’t publish the database port just so the api can reach it. Publishing is for the host.\n\nA minimal file that does all three:\n\n```yaml\n# compose.yaml\nservices:\n  api:\n    build: ./api\n    environment:\n      DATABASE_URL: postgres://app@db:5432/app\n    networks: [backend]\n    depends_on: [db]\n  db:\n    image: postgres:16\n    networks: [backend]\n\nnetworks:\n  backend:\n```\n\nRun `docker compose up -d`, then `docker compose exec api ping db` to confirm the name resolves.",
+     "createdAt": 1795786320000,
+     "model": "claude-sonnet-4-5"
+    },
+    {
+     "id": "claude:6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001#2",
+     "conversationId": "claude:6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001",
+     "index": 2,
+     "role": "user",
+     "content": "That fixed it, thanks. Now the api boots before Postgres is ready and crashes on startup. Do I need a wait script?",
+     "createdAt": 1795791720000
+    },
+    {
+     "id": "claude:6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001#3",
+     "conversationId": "claude:6f2c1d9e-4b7a-4c11-9d3e-a1b2c3d40001",
+     "index": 3,
+     "role": "assistant",
+     "content": "No wait script needed. Give `db` a healthcheck and make the api depend on it being healthy. `depends_on` accepts three conditions:\n\n| Condition | Waits until | Use for |\n| --- | --- | --- |\n| `service_started` | the container has started | Stateless services |\n| `service_healthy` | the healthcheck passes | Databases, queues |\n| `service_completed_successfully` | the job exits with 0 | Migrations |\n\n> **Tip:** Use `pg_isready -U app` as the check. It returns as soon as Postgres accepts connections, so the api never sees a half-started database.",
+     "createdAt": 1796212800000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:08d12dfd-1500-4e1e-9c62-c4da5b274540",
+   "assistant": "claude",
+   "externalId": "08d12dfd-1500-4e1e-9c62-c4da5b274540",
+   "title": "Rust lifetimes in a parser struct",
+   "url": "https://claude.ai/chat/08d12dfd-1500-4e1e-9c62-c4da5b274540",
+   "createdAt": 1796197320000,
+   "updatedAt": 1796198520000,
+   "savedAt": 1796198640000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "rust"
+   ],
+   "pinned": true,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:08d12dfd-1500-4e1e-9c62-c4da5b274540#0",
+     "conversationId": "claude:08d12dfd-1500-4e1e-9c62-c4da5b274540",
+     "index": 0,
+     "role": "user",
+     "content": "Why does my Parser<'a> struct complain about borrowed data?",
+     "createdAt": 1796197320000
+    },
+    {
+     "id": "claude:08d12dfd-1500-4e1e-9c62-c4da5b274540#1",
+     "conversationId": "claude:08d12dfd-1500-4e1e-9c62-c4da5b274540",
+     "index": 1,
+     "role": "assistant",
+     "content": "The struct borrows the input string, so the input must outlive the parser. Store `&'a str` and return slices tied to the same lifetime.",
+     "createdAt": 1796198520000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:a708a7ae-b337-4c55-9a99-6311d4d8e377",
+   "assistant": "chatgpt",
+   "externalId": "a708a7ae-b337-4c55-9a99-6311d4d8e377",
+   "title": "Error handling in Rust with thiserror",
+   "url": "https://chatgpt.com/c/a708a7ae-b337-4c55-9a99-6311d4d8e377",
+   "createdAt": 1796179320000,
+   "updatedAt": 1796180520000,
+   "savedAt": 1796180640000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "rust"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:a708a7ae-b337-4c55-9a99-6311d4d8e377#0",
+     "conversationId": "chatgpt:a708a7ae-b337-4c55-9a99-6311d4d8e377",
+     "index": 0,
+     "role": "user",
+     "content": "When should I use thiserror versus anyhow?",
+     "createdAt": 1796179320000
+    },
+    {
+     "id": "chatgpt:a708a7ae-b337-4c55-9a99-6311d4d8e377#1",
+     "conversationId": "chatgpt:a708a7ae-b337-4c55-9a99-6311d4d8e377",
+     "index": 1,
+     "role": "assistant",
+     "content": "Use thiserror in libraries where callers match on error variants, and anyhow in binaries where you only report them.",
+     "createdAt": 1796180520000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:daa66d13-e6d5-4ff3-9e37-96af9a3d1715",
+   "assistant": "chatgpt",
+   "externalId": "daa66d13-e6d5-4ff3-9e37-96af9a3d1715",
+   "title": "Traefik reverse proxy for local dev",
+   "url": "https://chatgpt.com/c/daa66d13-e6d5-4ff3-9e37-96af9a3d1715",
+   "createdAt": 1796114520000,
+   "updatedAt": 1796115720000,
+   "savedAt": 1796115840000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "docker",
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:daa66d13-e6d5-4ff3-9e37-96af9a3d1715#0",
+     "conversationId": "chatgpt:daa66d13-e6d5-4ff3-9e37-96af9a3d1715",
+     "index": 0,
+     "role": "user",
+     "content": "How do I put Traefik in front of three apps on my laptop?",
+     "createdAt": 1796114520000
+    },
+    {
+     "id": "chatgpt:daa66d13-e6d5-4ff3-9e37-96af9a3d1715#1",
+     "conversationId": "chatgpt:daa66d13-e6d5-4ff3-9e37-96af9a3d1715",
+     "index": 1,
+     "role": "assistant",
+     "content": "Attach Traefik and your apps to one external Docker network, then label each service in compose with a router rule. Docker Compose network aliases keep the hostnames stable between restarts.",
+     "createdAt": 1796115720000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:6526afd1-7156-4a73-98b7-212fdcfba195",
+   "assistant": "claude",
+   "externalId": "6526afd1-7156-4a73-98b7-212fdcfba195",
+   "title": "Tightening the intro of a launch post",
+   "url": "https://claude.ai/chat/6526afd1-7156-4a73-98b7-212fdcfba195",
+   "createdAt": 1796053320000,
+   "updatedAt": 1796054520000,
+   "savedAt": 1796054640000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "writing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:6526afd1-7156-4a73-98b7-212fdcfba195#0",
+     "conversationId": "claude:6526afd1-7156-4a73-98b7-212fdcfba195",
+     "index": 0,
+     "role": "user",
+     "content": "Here is my draft intro. Make it shorter without losing the voice.",
+     "createdAt": 1796053320000
+    },
+    {
+     "id": "claude:6526afd1-7156-4a73-98b7-212fdcfba195#1",
+     "conversationId": "claude:6526afd1-7156-4a73-98b7-212fdcfba195",
+     "index": 1,
+     "role": "assistant",
+     "content": "Lead with the problem in one sentence, name the product in the second, and cut the origin story to a single line.",
+     "createdAt": 1796054520000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "gemini:be1e0823a851f637",
+   "assistant": "gemini",
+   "externalId": "be1e0823a851f637",
+   "title": "Rust async: tokio::select! pitfalls",
+   "url": "https://gemini.google.com/app/be1e0823a851f637",
+   "createdAt": 1796038920000,
+   "updatedAt": 1796040120000,
+   "savedAt": 1796040240000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "rust"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:be1e0823a851f637#0",
+     "conversationId": "gemini:be1e0823a851f637",
+     "index": 0,
+     "role": "user",
+     "content": "My select! branch seems to drop work. Why?",
+     "createdAt": 1796038920000
+    },
+    {
+     "id": "gemini:be1e0823a851f637#1",
+     "conversationId": "gemini:be1e0823a851f637",
+     "index": 1,
+     "role": "assistant",
+     "content": "Futures not chosen are dropped. Make them cancel-safe or keep them pinned outside the loop.",
+     "createdAt": 1796040120000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "claude:1fe68e72-2c15-4533-9377-dbefbb9c5c55",
+   "assistant": "claude",
+   "externalId": "1fe68e72-2c15-4533-9377-dbefbb9c5c55",
+   "title": "Postgres index choice for a tags column",
+   "url": "https://claude.ai/chat/1fe68e72-2c15-4533-9377-dbefbb9c5c55",
+   "createdAt": 1795952520000,
+   "updatedAt": 1795953720000,
+   "savedAt": 1795953840000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:1fe68e72-2c15-4533-9377-dbefbb9c5c55#0",
+     "conversationId": "claude:1fe68e72-2c15-4533-9377-dbefbb9c5c55",
+     "index": 0,
+     "role": "user",
+     "content": "Should I use GIN or B-tree for a text[] tags column?",
+     "createdAt": 1795952520000
+    },
+    {
+     "id": "claude:1fe68e72-2c15-4533-9377-dbefbb9c5c55#1",
+     "conversationId": "claude:1fe68e72-2c15-4533-9377-dbefbb9c5c55",
+     "index": 1,
+     "role": "assistant",
+     "content": "GIN, because you query by containment (`tags @> ARRAY['x']`). B-tree only helps with equality on the whole array.",
+     "createdAt": 1795953720000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:36fbeee7-432b-4c48-9a8c-f3051c11736a",
+   "assistant": "chatgpt",
+   "externalId": "36fbeee7-432b-4c48-9a8c-f3051c11736a",
+   "title": "TypeScript discriminated unions for API results",
+   "url": "https://chatgpt.com/c/36fbeee7-432b-4c48-9a8c-f3051c11736a",
+   "createdAt": 1795779720000,
+   "updatedAt": 1795780920000,
+   "savedAt": 1795781040000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:36fbeee7-432b-4c48-9a8c-f3051c11736a#0",
+     "conversationId": "chatgpt:36fbeee7-432b-4c48-9a8c-f3051c11736a",
+     "index": 0,
+     "role": "user",
+     "content": "How do I model loading, success and error states?",
+     "createdAt": 1795779720000
+    },
+    {
+     "id": "chatgpt:36fbeee7-432b-4c48-9a8c-f3051c11736a#1",
+     "conversationId": "chatgpt:36fbeee7-432b-4c48-9a8c-f3051c11736a",
+     "index": 1,
+     "role": "assistant",
+     "content": "Use a union with a `status` literal field, then narrow with a switch. The compiler flags missing cases.",
+     "createdAt": 1795780920000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:e3779b10-efa6-48c4-9708-9f80c83a1fe6",
+   "assistant": "claude",
+   "externalId": "e3779b10-efa6-48c4-9708-9f80c83a1fe6",
+   "title": "Cargo workspace layout for a CLI plus library",
+   "url": "https://claude.ai/chat/e3779b10-efa6-48c4-9708-9f80c83a1fe6",
+   "createdAt": 1795693320000,
+   "updatedAt": 1795694520000,
+   "savedAt": 1795694640000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "rust"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:e3779b10-efa6-48c4-9708-9f80c83a1fe6#0",
+     "conversationId": "claude:e3779b10-efa6-48c4-9708-9f80c83a1fe6",
+     "index": 0,
+     "role": "user",
+     "content": "How should I structure a workspace with a CLI and a core crate?",
+     "createdAt": 1795693320000
+    },
+    {
+     "id": "claude:e3779b10-efa6-48c4-9708-9f80c83a1fe6#1",
+     "conversationId": "claude:e3779b10-efa6-48c4-9708-9f80c83a1fe6",
+     "index": 1,
+     "role": "assistant",
+     "content": "Put shared logic in `core/`, keep the binary thin, and share dependency versions through `[workspace.dependencies]`.",
+     "createdAt": 1795694520000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:4e114f5c-5a40-435e-91a2-0a1a7c868a80",
+   "assistant": "claude",
+   "externalId": "4e114f5c-5a40-435e-91a2-0a1a7c868a80",
+   "title": "Pricing a one-time Chrome extension",
+   "url": "https://claude.ai/chat/4e114f5c-5a40-435e-91a2-0a1a7c868a80",
+   "createdAt": 1795606920000,
+   "updatedAt": 1795608120000,
+   "savedAt": 1795608240000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "pricing"
+   ],
+   "pinned": true,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:4e114f5c-5a40-435e-91a2-0a1a7c868a80#0",
+     "conversationId": "claude:4e114f5c-5a40-435e-91a2-0a1a7c868a80",
+     "index": 0,
+     "role": "user",
+     "content": "Should I charge monthly or once for a local-only tool?",
+     "createdAt": 1795606920000
+    },
+    {
+     "id": "claude:4e114f5c-5a40-435e-91a2-0a1a7c868a80#1",
+     "conversationId": "claude:4e114f5c-5a40-435e-91a2-0a1a7c868a80",
+     "index": 1,
+     "role": "assistant",
+     "content": "For a local-only tool, a one-time price with a generous free tier fits the trust story. Keep ongoing costs low and offer a yearly option only if you ship ongoing features.",
+     "createdAt": 1795608120000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:d5336898-e162-4a80-98c4-913c95c211a2",
+   "assistant": "claude",
+   "externalId": "d5336898-e162-4a80-98c4-913c95c211a2",
+   "title": "Preact signals versus useState",
+   "url": "https://claude.ai/chat/d5336898-e162-4a80-98c4-913c95c211a2",
+   "createdAt": 1795520520000,
+   "updatedAt": 1795521720000,
+   "savedAt": 1795521840000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:d5336898-e162-4a80-98c4-913c95c211a2#0",
+     "conversationId": "claude:d5336898-e162-4a80-98c4-913c95c211a2",
+     "index": 0,
+     "role": "user",
+     "content": "When are signals worth it in a small extension UI?",
+     "createdAt": 1795520520000
+    },
+    {
+     "id": "claude:d5336898-e162-4a80-98c4-913c95c211a2#1",
+     "conversationId": "claude:d5336898-e162-4a80-98c4-913c95c211a2",
+     "index": 1,
+     "role": "assistant",
+     "content": "When many components read the same value. For local state, `useState` is simpler and has no extra dependency.",
+     "createdAt": 1795521720000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:035e2982-0f8d-48ab-96ef-bf6756ac3fcd",
+   "assistant": "chatgpt",
+   "externalId": "035e2982-0f8d-48ab-96ef-bf6756ac3fcd",
+   "title": "Product description for the store listing",
+   "url": "https://chatgpt.com/c/035e2982-0f8d-48ab-96ef-bf6756ac3fcd",
+   "createdAt": 1795347720000,
+   "updatedAt": 1795348920000,
+   "savedAt": 1795349040000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "writing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:035e2982-0f8d-48ab-96ef-bf6756ac3fcd#0",
+     "conversationId": "chatgpt:035e2982-0f8d-48ab-96ef-bf6756ac3fcd",
+     "index": 0,
+     "role": "user",
+     "content": "Write a 130-character summary for the Chrome Web Store.",
+     "createdAt": 1795347720000
+    },
+    {
+     "id": "chatgpt:035e2982-0f8d-48ab-96ef-bf6756ac3fcd#1",
+     "conversationId": "chatgpt:035e2982-0f8d-48ab-96ef-bf6756ac3fcd",
+     "index": 1,
+     "role": "assistant",
+     "content": "Save, search and export your ChatGPT, Claude and Gemini chats. Private, local, and always yours.",
+     "createdAt": 1795348920000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:78dde6c4-850d-4e2a-9c6e-34e713eeb54c",
+   "assistant": "chatgpt",
+   "externalId": "78dde6c4-850d-4e2a-9c6e-34e713eeb54c",
+   "title": "Compose healthchecks and depends_on",
+   "url": "https://chatgpt.com/c/78dde6c4-850d-4e2a-9c6e-34e713eeb54c",
+   "createdAt": 1795174920000,
+   "updatedAt": 1795176120000,
+   "savedAt": 1795176240000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "docker"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:78dde6c4-850d-4e2a-9c6e-34e713eeb54c#0",
+     "conversationId": "chatgpt:78dde6c4-850d-4e2a-9c6e-34e713eeb54c",
+     "index": 0,
+     "role": "user",
+     "content": "Why does my api start before the database is ready on the compose network?",
+     "createdAt": 1795174920000
+    },
+    {
+     "id": "chatgpt:78dde6c4-850d-4e2a-9c6e-34e713eeb54c#1",
+     "conversationId": "chatgpt:78dde6c4-850d-4e2a-9c6e-34e713eeb54c",
+     "index": 1,
+     "role": "assistant",
+     "content": "Add a healthcheck, then set `condition: service_healthy` so Docker Compose holds the api back until the database answers on the network. Plain depends_on only waits for the container to start.",
+     "createdAt": 1795176120000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "gemini:36fbeee7212fdcfb",
+   "assistant": "gemini",
+   "externalId": "36fbeee7212fdcfb",
+   "title": "Nginx rate limiting for an API",
+   "url": "https://gemini.google.com/app/36fbeee7212fdcfb",
+   "createdAt": 1795174920000,
+   "updatedAt": 1795176120000,
+   "savedAt": 1795176240000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:36fbeee7212fdcfb#0",
+     "conversationId": "gemini:36fbeee7212fdcfb",
+     "index": 0,
+     "role": "user",
+     "content": "Show me limit_req with a burst for 10 requests per second.",
+     "createdAt": 1795174920000
+    },
+    {
+     "id": "gemini:36fbeee7212fdcfb#1",
+     "conversationId": "gemini:36fbeee7212fdcfb",
+     "index": 1,
+     "role": "assistant",
+     "content": "Define a zone with `limit_req_zone`, then `limit_req zone=api burst=20 nodelay;` in the location block.",
+     "createdAt": 1795176120000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:ec48c90d-f878-4195-9fd9-a851f63728b7",
+   "assistant": "chatgpt",
+   "externalId": "ec48c90d-f878-4195-9fd9-a851f63728b7",
+   "title": "Free vs Pro limits: where to draw the line",
+   "url": "https://chatgpt.com/c/ec48c90d-f878-4195-9fd9-a851f63728b7",
+   "createdAt": 1795002120000,
+   "updatedAt": 1795003320000,
+   "savedAt": 1795003440000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "pricing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:ec48c90d-f878-4195-9fd9-a851f63728b7#0",
+     "conversationId": "chatgpt:ec48c90d-f878-4195-9fd9-a851f63728b7",
+     "index": 0,
+     "role": "user",
+     "content": "How do I pick what stays free?",
+     "createdAt": 1795002120000
+    },
+    {
+     "id": "chatgpt:ec48c90d-f878-4195-9fd9-a851f63728b7#1",
+     "conversationId": "chatgpt:ec48c90d-f878-4195-9fd9-a851f63728b7",
+     "index": 1,
+     "role": "assistant",
+     "content": "Keep capture and reading free. Charge for reach and convenience: full history search, bulk export and unlimited folders.",
+     "createdAt": 1795003320000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "gemini:f519f70adf4de51e",
+   "assistant": "gemini",
+   "externalId": "f519f70adf4de51e",
+   "title": "Three days in Lisbon",
+   "url": "https://gemini.google.com/app/f519f70adf4de51e",
+   "createdAt": 1794915720000,
+   "updatedAt": 1794916920000,
+   "savedAt": 1794917040000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "travel"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:f519f70adf4de51e#0",
+     "conversationId": "gemini:f519f70adf4de51e",
+     "index": 0,
+     "role": "user",
+     "content": "Plan three relaxed days in Lisbon in March.",
+     "createdAt": 1794915720000
+    },
+    {
+     "id": "gemini:f519f70adf4de51e#1",
+     "conversationId": "gemini:f519f70adf4de51e",
+     "index": 1,
+     "role": "assistant",
+     "content": "Day one in Alfama, day two in Belém and LX Factory, day three a Sintra day trip by train. Book the tram 28 early.",
+     "createdAt": 1794916920000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:5c5581d4-6884-41a2-9fe6-185eaefe98c4",
+   "assistant": "chatgpt",
+   "externalId": "5c5581d4-6884-41a2-9fe6-185eaefe98c4",
+   "title": "GitHub Actions cache for node_modules",
+   "url": "https://chatgpt.com/c/5c5581d4-6884-41a2-9fe6-185eaefe98c4",
+   "createdAt": 1794742920000,
+   "updatedAt": 1794744120000,
+   "savedAt": 1794744240000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:5c5581d4-6884-41a2-9fe6-185eaefe98c4#0",
+     "conversationId": "chatgpt:5c5581d4-6884-41a2-9fe6-185eaefe98c4",
+     "index": 0,
+     "role": "user",
+     "content": "My CI takes 6 minutes on npm ci. How do I speed it up?",
+     "createdAt": 1794742920000
+    },
+    {
+     "id": "chatgpt:5c5581d4-6884-41a2-9fe6-185eaefe98c4#1",
+     "conversationId": "chatgpt:5c5581d4-6884-41a2-9fe6-185eaefe98c4",
+     "index": 1,
+     "role": "assistant",
+     "content": "Cache the npm cache directory keyed on the lockfile hash, and use `npm ci --prefer-offline`.",
+     "createdAt": 1794744120000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:935170bb-9f80-489e-96e2-4f5a9de5cfc0",
+   "assistant": "chatgpt",
+   "externalId": "935170bb-9f80-489e-96e2-4f5a9de5cfc0",
+   "title": "Weekly review template",
+   "url": "https://chatgpt.com/c/935170bb-9f80-489e-96e2-4f5a9de5cfc0",
+   "createdAt": 1794310920000,
+   "updatedAt": 1794312120000,
+   "savedAt": 1794312240000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "writing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:935170bb-9f80-489e-96e2-4f5a9de5cfc0#0",
+     "conversationId": "chatgpt:935170bb-9f80-489e-96e2-4f5a9de5cfc0",
+     "index": 0,
+     "role": "user",
+     "content": "Give me a 15-minute weekly review.",
+     "createdAt": 1794310920000
+    },
+    {
+     "id": "chatgpt:935170bb-9f80-489e-96e2-4f5a9de5cfc0#1",
+     "conversationId": "chatgpt:935170bb-9f80-489e-96e2-4f5a9de5cfc0",
+     "index": 1,
+     "role": "assistant",
+     "content": "Look back at wins, open loops and next week's top three. Keep it to one page.",
+     "createdAt": 1794312120000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "gemini:ec48c90dd67cb721",
+   "assistant": "gemini",
+   "externalId": "ec48c90dd67cb721",
+   "title": "Regex to match semver ranges",
+   "url": "https://gemini.google.com/app/ec48c90dd67cb721",
+   "createdAt": 1794051720000,
+   "updatedAt": 1794052920000,
+   "savedAt": 1794053040000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:ec48c90dd67cb721#0",
+     "conversationId": "gemini:ec48c90dd67cb721",
+     "index": 0,
+     "role": "user",
+     "content": "Give me a regex for ^1.2.3 style ranges.",
+     "createdAt": 1794051720000
+    },
+    {
+     "id": "gemini:ec48c90dd67cb721#1",
+     "conversationId": "gemini:ec48c90dd67cb721",
+     "index": 1,
+     "role": "assistant",
+     "content": "Use `^[~^]?\\d+\\.\\d+\\.\\d+(-[\\w.]+)?$`, but prefer the semver package for real range logic.",
+     "createdAt": 1794052920000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "gemini:8ff347397a27354d",
+   "assistant": "gemini",
+   "externalId": "8ff347397a27354d",
+   "title": "Rootless Docker on a VPS",
+   "url": "https://gemini.google.com/app/8ff347397a27354d",
+   "createdAt": 1793965320000,
+   "updatedAt": 1793966520000,
+   "savedAt": 1793966640000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "docker",
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:8ff347397a27354d#0",
+     "conversationId": "gemini:8ff347397a27354d",
+     "index": 0,
+     "role": "user",
+     "content": "Is rootless Docker worth it on a small VPS?",
+     "createdAt": 1793965320000
+    },
+    {
+     "id": "gemini:8ff347397a27354d#1",
+     "conversationId": "gemini:8ff347397a27354d",
+     "index": 1,
+     "role": "assistant",
+     "content": "Rootless mode runs the daemon in a user network namespace, so a container escape does not give root. After setup, docker compose works unchanged on its own network, with a few limits on low ports and the default network driver.",
+     "createdAt": 1793966520000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "gemini:1a7389f704a7780b",
+   "assistant": "gemini",
+   "externalId": "1a7389f704a7780b",
+   "title": "Edit pass: passive voice in my essay",
+   "url": "https://gemini.google.com/app/1a7389f704a7780b",
+   "createdAt": 1793792520000,
+   "updatedAt": 1793793720000,
+   "savedAt": 1793793840000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "writing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:1a7389f704a7780b#0",
+     "conversationId": "gemini:1a7389f704a7780b",
+     "index": 0,
+     "role": "user",
+     "content": "Find passive constructions in this essay.",
+     "createdAt": 1793792520000
+    },
+    {
+     "id": "gemini:1a7389f704a7780b#1",
+     "conversationId": "gemini:1a7389f704a7780b",
+     "index": 1,
+     "role": "assistant",
+     "content": "There are seven. Most can flip to active voice by naming the actor; two are fine because the actor is unknown.",
+     "createdAt": 1793793720000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "gemini:035e2982ed921796",
+   "assistant": "gemini",
+   "externalId": "035e2982ed921796",
+   "title": "Anchoring with three pricing tiers",
+   "url": "https://gemini.google.com/app/035e2982ed921796",
+   "createdAt": 1793101320000,
+   "updatedAt": 1793102520000,
+   "savedAt": 1793102640000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "pricing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:035e2982ed921796#0",
+     "conversationId": "gemini:035e2982ed921796",
+     "index": 0,
+     "role": "user",
+     "content": "Do three tiers beat two?",
+     "createdAt": 1793101320000
+    },
+    {
+     "id": "gemini:035e2982ed921796#1",
+     "conversationId": "gemini:035e2982ed921796",
+     "index": 1,
+     "role": "assistant",
+     "content": "Three tiers can anchor the middle choice, but with one product a Free and Pro split is clearer and easier to support.",
+     "createdAt": 1793102520000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:81af14c1-8dde-46fb-9540-3db841ebbe1e",
+   "assistant": "chatgpt",
+   "externalId": "81af14c1-8dde-46fb-9540-3db841ebbe1e",
+   "title": "Benchmarking Rust with criterion",
+   "url": "https://chatgpt.com/c/81af14c1-8dde-46fb-9540-3db841ebbe1e",
+   "createdAt": 1792755720000,
+   "updatedAt": 1792756920000,
+   "savedAt": 1792757040000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "rust"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:81af14c1-8dde-46fb-9540-3db841ebbe1e#0",
+     "conversationId": "chatgpt:81af14c1-8dde-46fb-9540-3db841ebbe1e",
+     "index": 0,
+     "role": "user",
+     "content": "How do I avoid the optimizer deleting my benchmark?",
+     "createdAt": 1792755720000
+    },
+    {
+     "id": "chatgpt:81af14c1-8dde-46fb-9540-3db841ebbe1e#1",
+     "conversationId": "chatgpt:81af14c1-8dde-46fb-9540-3db841ebbe1e",
+     "index": 1,
+     "role": "assistant",
+     "content": "Wrap inputs and outputs in `black_box` and run in release mode with criterion's default warm-up.",
+     "createdAt": 1792756920000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:1a7389f7-26a2-4fc0-9e04-d67cb72156e2",
+   "assistant": "chatgpt",
+   "externalId": "1a7389f7-26a2-4fc0-9e04-d67cb72156e2",
+   "title": "Train route Kyoto to Kanazawa",
+   "url": "https://chatgpt.com/c/1a7389f7-26a2-4fc0-9e04-d67cb72156e2",
+   "createdAt": 1792323720000,
+   "updatedAt": 1792324920000,
+   "savedAt": 1792325040000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "travel"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:1a7389f7-26a2-4fc0-9e04-d67cb72156e2#0",
+     "conversationId": "chatgpt:1a7389f7-26a2-4fc0-9e04-d67cb72156e2",
+     "index": 0,
+     "role": "user",
+     "content": "What is the quickest way from Kyoto to Kanazawa?",
+     "createdAt": 1792323720000
+    },
+    {
+     "id": "chatgpt:1a7389f7-26a2-4fc0-9e04-d67cb72156e2#1",
+     "conversationId": "chatgpt:1a7389f7-26a2-4fc0-9e04-d67cb72156e2",
+     "index": 1,
+     "role": "assistant",
+     "content": "The Thunderbird limited express takes about 2 hours 15 minutes, and a Japan Rail Pass covers it.",
+     "createdAt": 1792324920000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "gemini:aa66d130949abf44",
+   "assistant": "gemini",
+   "externalId": "aa66d130949abf44",
+   "title": "Sourdough starter troubleshooting",
+   "url": "https://gemini.google.com/app/aa66d130949abf44",
+   "createdAt": 1792064520000,
+   "updatedAt": 1792065720000,
+   "savedAt": 1792065840000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:aa66d130949abf44#0",
+     "conversationId": "gemini:aa66d130949abf44",
+     "index": 0,
+     "role": "user",
+     "content": "My starter smells like acetone. Is it dead?",
+     "createdAt": 1792064520000
+    },
+    {
+     "id": "gemini:aa66d130949abf44#1",
+     "conversationId": "gemini:aa66d130949abf44",
+     "index": 1,
+     "role": "assistant",
+     "content": "No, it is hungry. Feed it twice a day at a 1:2:2 ratio for a couple of days.",
+     "createdAt": 1792065720000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "claude:fa8cfb85-06bc-4fd9-9e1e-b69628af36fb",
+   "assistant": "claude",
+   "externalId": "fa8cfb85-06bc-4fd9-9e1e-b69628af36fb",
+   "title": "Terraform state locking explained",
+   "url": "https://claude.ai/chat/fa8cfb85-06bc-4fd9-9e1e-b69628af36fb",
+   "createdAt": 1791459720000,
+   "updatedAt": 1791460920000,
+   "savedAt": 1791461040000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:fa8cfb85-06bc-4fd9-9e1e-b69628af36fb#0",
+     "conversationId": "claude:fa8cfb85-06bc-4fd9-9e1e-b69628af36fb",
+     "index": 0,
+     "role": "user",
+     "content": "What goes wrong without state locking?",
+     "createdAt": 1791459720000
+    },
+    {
+     "id": "claude:fa8cfb85-06bc-4fd9-9e1e-b69628af36fb#1",
+     "conversationId": "claude:fa8cfb85-06bc-4fd9-9e1e-b69628af36fb",
+     "index": 1,
+     "role": "assistant",
+     "content": "Two applies can write state at once and corrupt it. Use a backend with locks, such as S3 with DynamoDB.",
+     "createdAt": 1791460920000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:b54cda26-c17c-4a99-98dd-71560750f1bb",
+   "assistant": "claude",
+   "externalId": "b54cda26-c17c-4a99-98dd-71560750f1bb",
+   "title": "Docker bridge vs host network modes",
+   "url": "https://claude.ai/chat/b54cda26-c17c-4a99-98dd-71560750f1bb",
+   "createdAt": 1790941320000,
+   "updatedAt": 1790942520000,
+   "savedAt": 1790942640000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "docker"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:b54cda26-c17c-4a99-98dd-71560750f1bb#0",
+     "conversationId": "claude:b54cda26-c17c-4a99-98dd-71560750f1bb",
+     "index": 0,
+     "role": "user",
+     "content": "When would I use host networking in Docker Compose?",
+     "createdAt": 1790941320000
+    },
+    {
+     "id": "claude:b54cda26-c17c-4a99-98dd-71560750f1bb#1",
+     "conversationId": "claude:b54cda26-c17c-4a99-98dd-71560750f1bb",
+     "index": 1,
+     "role": "assistant",
+     "content": "Use network_mode: host only when you need raw performance or many dynamic ports. Otherwise a user-defined bridge network gives you name resolution and isolation.",
+     "createdAt": 1790942520000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:3fcd1ce4-4bfc-4519-935e-fbd64a0e7c3c",
+   "assistant": "claude",
+   "externalId": "3fcd1ce4-4bfc-4519-935e-fbd64a0e7c3c",
+   "title": "Outline for a long-form essay on note-taking",
+   "url": "https://claude.ai/chat/3fcd1ce4-4bfc-4519-935e-fbd64a0e7c3c",
+   "createdAt": 1790509320000,
+   "updatedAt": 1790510520000,
+   "savedAt": 1790510640000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "writing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:3fcd1ce4-4bfc-4519-935e-fbd64a0e7c3c#0",
+     "conversationId": "claude:3fcd1ce4-4bfc-4519-935e-fbd64a0e7c3c",
+     "index": 0,
+     "role": "user",
+     "content": "Help me outline an essay on why we keep notes we never reread.",
+     "createdAt": 1790509320000
+    },
+    {
+     "id": "claude:3fcd1ce4-4bfc-4519-935e-fbd64a0e7c3c#1",
+     "conversationId": "claude:3fcd1ce4-4bfc-4519-935e-fbd64a0e7c3c",
+     "index": 1,
+     "role": "assistant",
+     "content": "Open with a scene, argue that capture is the real value, then turn to retrieval and what good search changes.",
+     "createdAt": 1790510520000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:11a25bfa-1dd1-46ef-9533-cdab89244e11",
+   "assistant": "chatgpt",
+   "externalId": "11a25bfa-1dd1-46ef-9533-cdab89244e11",
+   "title": "Debounce versus throttle for search input",
+   "url": "https://chatgpt.com/c/11a25bfa-1dd1-46ef-9533-cdab89244e11",
+   "createdAt": 1790163720000,
+   "updatedAt": 1790164920000,
+   "savedAt": 1790165040000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:11a25bfa-1dd1-46ef-9533-cdab89244e11#0",
+     "conversationId": "chatgpt:11a25bfa-1dd1-46ef-9533-cdab89244e11",
+     "index": 0,
+     "role": "user",
+     "content": "Which one fits a search-as-you-type box?",
+     "createdAt": 1790163720000
+    },
+    {
+     "id": "chatgpt:11a25bfa-1dd1-46ef-9533-cdab89244e11#1",
+     "conversationId": "chatgpt:11a25bfa-1dd1-46ef-9533-cdab89244e11",
+     "index": 1,
+     "role": "assistant",
+     "content": "Debounce by about 150 ms. Throttle suits scroll handlers, where you want steady updates during the gesture.",
+     "createdAt": 1790164920000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:538453d7-5fb3-48d1-9715-0f8d81018ff3",
+   "assistant": "chatgpt",
+   "externalId": "538453d7-5fb3-48d1-9715-0f8d81018ff3",
+   "title": "Docker Compose network aliases explained",
+   "url": "https://chatgpt.com/c/538453d7-5fb3-48d1-9715-0f8d81018ff3",
+   "createdAt": 1789472520000,
+   "updatedAt": 1789473720000,
+   "savedAt": 1789473840000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "docker"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:538453d7-5fb3-48d1-9715-0f8d81018ff3#0",
+     "conversationId": "chatgpt:538453d7-5fb3-48d1-9715-0f8d81018ff3",
+     "index": 0,
+     "role": "user",
+     "content": "What are network aliases in a compose file?",
+     "createdAt": 1789472520000
+    },
+    {
+     "id": "chatgpt:538453d7-5fb3-48d1-9715-0f8d81018ff3#1",
+     "conversationId": "chatgpt:538453d7-5fb3-48d1-9715-0f8d81018ff3",
+     "index": 1,
+     "role": "assistant",
+     "content": "Aliases let one service answer to several hostnames on a given network, which is handy when migrating a service name without touching every client.",
+     "createdAt": 1789473720000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:28b7bc6f-34e7-4e04-9c48-e4c0e9996526",
+   "assistant": "claude",
+   "externalId": "28b7bc6f-34e7-4e04-9c48-e4c0e9996526",
+   "title": "Refund policy wording for a digital product",
+   "url": "https://claude.ai/chat/28b7bc6f-34e7-4e04-9c48-e4c0e9996526",
+   "createdAt": 1788867720000,
+   "updatedAt": 1788868920000,
+   "savedAt": 1788869040000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "pricing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:28b7bc6f-34e7-4e04-9c48-e4c0e9996526#0",
+     "conversationId": "claude:28b7bc6f-34e7-4e04-9c48-e4c0e9996526",
+     "index": 0,
+     "role": "user",
+     "content": "Draft a short, friendly refund policy.",
+     "createdAt": 1788867720000
+    },
+    {
+     "id": "claude:28b7bc6f-34e7-4e04-9c48-e4c0e9996526#1",
+     "conversationId": "claude:28b7bc6f-34e7-4e04-9c48-e4c0e9996526",
+     "index": 1,
+     "role": "assistant",
+     "content": "Offer 14 days, no questions asked, handled by email within two business days. Say it plainly and put it next to the buy button.",
+     "createdAt": 1788868920000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "gemini:11a25bfafbd64a0e",
+   "assistant": "gemini",
+   "externalId": "11a25bfafbd64a0e",
+   "title": "Systemd unit for a Node service",
+   "url": "https://gemini.google.com/app/11a25bfafbd64a0e",
+   "createdAt": 1788435720000,
+   "updatedAt": 1788436920000,
+   "savedAt": 1788437040000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:11a25bfafbd64a0e#0",
+     "conversationId": "gemini:11a25bfafbd64a0e",
+     "index": 0,
+     "role": "user",
+     "content": "Write a systemd unit that restarts on failure.",
+     "createdAt": 1788435720000
+    },
+    {
+     "id": "gemini:11a25bfafbd64a0e#1",
+     "conversationId": "gemini:11a25bfafbd64a0e",
+     "index": 1,
+     "role": "assistant",
+     "content": "Set `Restart=on-failure`, `RestartSec=3`, run as an unprivileged user, and enable it with `systemctl enable --now`.",
+     "createdAt": 1788436920000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "claude:b8ab03a8-c4da-4df7-9c3c-74b430d2f519",
+   "assistant": "claude",
+   "externalId": "b8ab03a8-c4da-4df7-9c3c-74b430d2f519",
+   "title": "Packing list for a week of hiking in Norway",
+   "url": "https://claude.ai/chat/b8ab03a8-c4da-4df7-9c3c-74b430d2f519",
+   "createdAt": 1788003720000,
+   "updatedAt": 1788004920000,
+   "savedAt": 1788005040000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "travel"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:b8ab03a8-c4da-4df7-9c3c-74b430d2f519#0",
+     "conversationId": "claude:b8ab03a8-c4da-4df7-9c3c-74b430d2f519",
+     "index": 0,
+     "role": "user",
+     "content": "Give me a pared-down packing list.",
+     "createdAt": 1788003720000
+    },
+    {
+     "id": "claude:b8ab03a8-c4da-4df7-9c3c-74b430d2f519#1",
+     "conversationId": "claude:b8ab03a8-c4da-4df7-9c3c-74b430d2f519",
+     "index": 1,
+     "role": "assistant",
+     "content": "Layers, a shell, waterproof boots, a 25 L pack and a headlamp. Merino beats cotton for everything.",
+     "createdAt": 1788004920000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "gemini:6a99b44c54cda260",
+   "assistant": "gemini",
+   "externalId": "6a99b44c54cda260",
+   "title": "Debugging DNS inside a compose network",
+   "url": "https://gemini.google.com/app/6a99b44c54cda260",
+   "createdAt": 1787226120000,
+   "updatedAt": 1787227320000,
+   "savedAt": 1787227440000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "docker",
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:6a99b44c54cda260#0",
+     "conversationId": "gemini:6a99b44c54cda260",
+     "index": 0,
+     "role": "user",
+     "content": "Containers cannot resolve each other by name. What should I check?",
+     "createdAt": 1787226120000
+    },
+    {
+     "id": "gemini:6a99b44c54cda260#1",
+     "conversationId": "gemini:6a99b44c54cda260",
+     "index": 1,
+     "role": "assistant",
+     "content": "Confirm both services share a user-defined network, then run `docker compose exec api getent hosts db`. The default bridge network has no automatic DNS.",
+     "createdAt": 1787227320000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "claude:cfc0641d-dbef-450d-9351-8bc991470c2f",
+   "assistant": "claude",
+   "externalId": "cfc0641d-dbef-450d-9351-8bc991470c2f",
+   "title": "Explaining vector clocks simply",
+   "url": "https://claude.ai/chat/cfc0641d-dbef-450d-9351-8bc991470c2f",
+   "createdAt": 1786707720000,
+   "updatedAt": 1786708920000,
+   "savedAt": 1786709040000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:cfc0641d-dbef-450d-9351-8bc991470c2f#0",
+     "conversationId": "claude:cfc0641d-dbef-450d-9351-8bc991470c2f",
+     "index": 0,
+     "role": "user",
+     "content": "Explain vector clocks in plain words.",
+     "createdAt": 1786707720000
+    },
+    {
+     "id": "claude:cfc0641d-dbef-450d-9351-8bc991470c2f#1",
+     "conversationId": "claude:cfc0641d-dbef-450d-9351-8bc991470c2f",
+     "index": 1,
+     "role": "assistant",
+     "content": "Each node keeps a counter per node. Comparing two clocks tells you whether one event happened before the other or they were concurrent.",
+     "createdAt": 1786708920000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:afd9d5ab-bc09-4526-936a-6be302d5ec48",
+   "assistant": "claude",
+   "externalId": "afd9d5ab-bc09-4526-936a-6be302d5ec48",
+   "title": "SQLite WAL mode and backups",
+   "url": "https://claude.ai/chat/afd9d5ab-bc09-4526-936a-6be302d5ec48",
+   "createdAt": 1785843720000,
+   "updatedAt": 1785844920000,
+   "savedAt": 1785845040000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:afd9d5ab-bc09-4526-936a-6be302d5ec48#0",
+     "conversationId": "claude:afd9d5ab-bc09-4526-936a-6be302d5ec48",
+     "index": 0,
+     "role": "user",
+     "content": "Is it safe to copy the db file while WAL is on?",
+     "createdAt": 1785843720000
+    },
+    {
+     "id": "claude:afd9d5ab-bc09-4526-936a-6be302d5ec48#1",
+     "conversationId": "claude:afd9d5ab-bc09-4526-936a-6be302d5ec48",
+     "index": 1,
+     "role": "assistant",
+     "content": "Not alone. Use the backup API or `VACUUM INTO` so the WAL contents are included.",
+     "createdAt": 1785844920000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:8ff34739-9c22-4540-9384-4bfc7463cc62",
+   "assistant": "claude",
+   "externalId": "8ff34739-9c22-4540-9384-4bfc7463cc62",
+   "title": "Multi-stage Dockerfile for a Rust service",
+   "url": "https://claude.ai/chat/8ff34739-9c22-4540-9384-4bfc7463cc62",
+   "createdAt": 1784893320000,
+   "updatedAt": 1784894520000,
+   "savedAt": 1784894640000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "docker",
+    "rust"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:8ff34739-9c22-4540-9384-4bfc7463cc62#0",
+     "conversationId": "claude:8ff34739-9c22-4540-9384-4bfc7463cc62",
+     "index": 0,
+     "role": "user",
+     "content": "Give me a multi-stage Dockerfile for an axum service.",
+     "createdAt": 1784893320000
+    },
+    {
+     "id": "claude:8ff34739-9c22-4540-9384-4bfc7463cc62#1",
+     "conversationId": "claude:8ff34739-9c22-4540-9384-4bfc7463cc62",
+     "index": 1,
+     "role": "assistant",
+     "content": "Build in a rust:1 image with cargo-chef for layer caching, then copy the binary into a distroless image. The final image is under 20 MB.",
+     "createdAt": 1784894520000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:de049695-ea33-4351-9195-9a0dc3bf1a73",
+   "assistant": "chatgpt",
+   "externalId": "de049695-ea33-4351-9195-9a0dc3bf1a73",
+   "title": "Writing release notes people read",
+   "url": "https://chatgpt.com/c/de049695-ea33-4351-9195-9a0dc3bf1a73",
+   "createdAt": 1784115720000,
+   "updatedAt": 1784116920000,
+   "savedAt": 1784117040000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "writing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:de049695-ea33-4351-9195-9a0dc3bf1a73#0",
+     "conversationId": "chatgpt:de049695-ea33-4351-9195-9a0dc3bf1a73",
+     "index": 0,
+     "role": "user",
+     "content": "How do I make changelogs less boring?",
+     "createdAt": 1784115720000
+    },
+    {
+     "id": "chatgpt:de049695-ea33-4351-9195-9a0dc3bf1a73#1",
+     "conversationId": "chatgpt:de049695-ea33-4351-9195-9a0dc3bf1a73",
+     "index": 1,
+     "role": "assistant",
+     "content": "Group by what the user can now do, lead with the benefit, and keep each item to one line.",
+     "createdAt": 1784116920000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:c6ef3620-d31e-4c3c-9a80-82f8634a035e",
+   "assistant": "chatgpt",
+   "externalId": "c6ef3620-d31e-4c3c-9a80-82f8634a035e",
+   "title": "Invoice template for a freelance retainer",
+   "url": "https://chatgpt.com/c/c6ef3620-d31e-4c3c-9a80-82f8634a035e",
+   "createdAt": 1783251720000,
+   "updatedAt": 1783252920000,
+   "savedAt": 1783253040000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "pricing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:c6ef3620-d31e-4c3c-9a80-82f8634a035e#0",
+     "conversationId": "chatgpt:c6ef3620-d31e-4c3c-9a80-82f8634a035e",
+     "index": 0,
+     "role": "user",
+     "content": "What should a retainer invoice include?",
+     "createdAt": 1783251720000
+    },
+    {
+     "id": "chatgpt:c6ef3620-d31e-4c3c-9a80-82f8634a035e#1",
+     "conversationId": "chatgpt:c6ef3620-d31e-4c3c-9a80-82f8634a035e",
+     "index": 1,
+     "role": "assistant",
+     "content": "Period covered, hours included, overage rate, payment terms and a short scope reminder.",
+     "createdAt": 1783252920000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:2e2ac0ea-3a5a-4377-91bb-ea33ee146a99",
+   "assistant": "chatgpt",
+   "externalId": "2e2ac0ea-3a5a-4377-91bb-ea33ee146a99",
+   "title": "Docker volumes vs bind mounts",
+   "url": "https://chatgpt.com/c/2e2ac0ea-3a5a-4377-91bb-ea33ee146a99",
+   "createdAt": 1782387720000,
+   "updatedAt": 1782388920000,
+   "savedAt": 1782389040000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "docker"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:2e2ac0ea-3a5a-4377-91bb-ea33ee146a99#0",
+     "conversationId": "chatgpt:2e2ac0ea-3a5a-4377-91bb-ea33ee146a99",
+     "index": 0,
+     "role": "user",
+     "content": "Which should I use for a Postgres data directory?",
+     "createdAt": 1782387720000
+    },
+    {
+     "id": "chatgpt:2e2ac0ea-3a5a-4377-91bb-ea33ee146a99#1",
+     "conversationId": "chatgpt:2e2ac0ea-3a5a-4377-91bb-ea33ee146a99",
+     "index": 1,
+     "role": "assistant",
+     "content": "A named volume. Bind mounts are for source code in development, and a compose network does not change that decision.",
+     "createdAt": 1782388920000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "gemini:cfc0641db9f45231",
+   "assistant": "gemini",
+   "externalId": "cfc0641db9f45231",
+   "title": "Budget breakdown: two weeks in Mexico",
+   "url": "https://gemini.google.com/app/cfc0641db9f45231",
+   "createdAt": 1780659720000,
+   "updatedAt": 1780660920000,
+   "savedAt": 1780661040000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "travel"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:cfc0641db9f45231#0",
+     "conversationId": "gemini:cfc0641db9f45231",
+     "index": 0,
+     "role": "user",
+     "content": "Estimate costs for two people.",
+     "createdAt": 1780659720000
+    },
+    {
+     "id": "gemini:cfc0641db9f45231#1",
+     "conversationId": "gemini:cfc0641db9f45231",
+     "index": 1,
+     "role": "assistant",
+     "content": "Roughly 90 to 130 dollars per person per day with hostels and street food, more in Tulum.",
+     "createdAt": 1780660920000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:6df7ddce-7a27-4344-9188-2a010af8aa66",
+   "assistant": "chatgpt",
+   "externalId": "6df7ddce-7a27-4344-9188-2a010af8aa66",
+   "title": "Meeting notes summary prompt",
+   "url": "https://chatgpt.com/c/6df7ddce-7a27-4344-9188-2a010af8aa66",
+   "createdAt": 1779795720000,
+   "updatedAt": 1779796920000,
+   "savedAt": 1779797040000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "writing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:6df7ddce-7a27-4344-9188-2a010af8aa66#0",
+     "conversationId": "chatgpt:6df7ddce-7a27-4344-9188-2a010af8aa66",
+     "index": 0,
+     "role": "user",
+     "content": "A prompt to turn rough notes into action items?",
+     "createdAt": 1779795720000
+    },
+    {
+     "id": "chatgpt:6df7ddce-7a27-4344-9188-2a010af8aa66#1",
+     "conversationId": "chatgpt:6df7ddce-7a27-4344-9188-2a010af8aa66",
+     "index": 1,
+     "role": "assistant",
+     "content": "Ask for decisions, owners and dates as a table, then a three-line summary at the top.",
+     "createdAt": 1779796920000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:cc623a9b-d891-41af-9ff3-886b67c508d1",
+   "assistant": "claude",
+   "externalId": "cc623a9b-d891-41af-9ff3-886b67c508d1",
+   "title": "Compose profiles for optional services",
+   "url": "https://claude.ai/chat/cc623a9b-d891-41af-9ff3-886b67c508d1",
+   "createdAt": 1778499720000,
+   "updatedAt": 1778500920000,
+   "savedAt": 1778501040000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "docker",
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:cc623a9b-d891-41af-9ff3-886b67c508d1#0",
+     "conversationId": "claude:cc623a9b-d891-41af-9ff3-886b67c508d1",
+     "index": 0,
+     "role": "user",
+     "content": "How can I start the mailhog service only when I ask for it?",
+     "createdAt": 1778499720000
+    },
+    {
+     "id": "claude:cc623a9b-d891-41af-9ff3-886b67c508d1#1",
+     "conversationId": "claude:cc623a9b-d891-41af-9ff3-886b67c508d1",
+     "index": 1,
+     "role": "assistant",
+     "content": "Add `profiles: [dev]` to the service and run `docker compose --profile dev up`. Services without a profile always start on the shared compose network.",
+     "createdAt": 1778500920000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "gemini:850d3e436f412c57",
+   "assistant": "gemini",
+   "externalId": "850d3e436f412c57",
+   "title": "Home network: mesh vs access points",
+   "url": "https://gemini.google.com/app/850d3e436f412c57",
+   "createdAt": 1776339720000,
+   "updatedAt": 1776340920000,
+   "savedAt": 1776341040000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:850d3e436f412c57#0",
+     "conversationId": "gemini:850d3e436f412c57",
+     "index": 0,
+     "role": "user",
+     "content": "Which is better for a two-floor house?",
+     "createdAt": 1776339720000
+    },
+    {
+     "id": "gemini:850d3e436f412c57#1",
+     "conversationId": "gemini:850d3e436f412c57",
+     "index": 1,
+     "role": "assistant",
+     "content": "Wired access points beat mesh when you can run cable. Otherwise a tri-band mesh with wired backhaul works well.",
+     "createdAt": 1776340920000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "gemini:e3779b10cdab8924",
+   "assistant": "gemini",
+   "externalId": "e3779b10cdab8924",
+   "title": "Docker networking for a three-tier app",
+   "url": "https://gemini.google.com/app/e3779b10cdab8924",
+   "createdAt": 1774611720000,
+   "updatedAt": 1774612920000,
+   "savedAt": 1774613040000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "docker",
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gemini-2.5-pro",
+   "messages": [
+    {
+     "id": "gemini:e3779b10cdab8924#0",
+     "conversationId": "gemini:e3779b10cdab8924",
+     "index": 0,
+     "role": "user",
+     "content": "How should I split networks for web, api and db?",
+     "createdAt": 1774611720000
+    },
+    {
+     "id": "gemini:e3779b10cdab8924#1",
+     "conversationId": "gemini:e3779b10cdab8924",
+     "index": 1,
+     "role": "assistant",
+     "content": "Use a frontend network for web and api, and a backend network for api and db. The web container never sees the database on the compose network.",
+     "createdAt": 1774612920000,
+     "model": "gemini-2.5-pro"
+    }
+   ]
+  },
+  {
+   "id": "claude:aa66d130-b696-4fb3-9df7-666ffe5ae6d5",
+   "assistant": "claude",
+   "externalId": "aa66d130-b696-4fb3-9df7-666ffe5ae6d5",
+   "title": "CSS container queries for a sidebar layout",
+   "url": "https://claude.ai/chat/aa66d130-b696-4fb3-9df7-666ffe5ae6d5",
+   "createdAt": 1772883720000,
+   "updatedAt": 1772884920000,
+   "savedAt": 1772885040000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:aa66d130-b696-4fb3-9df7-666ffe5ae6d5#0",
+     "conversationId": "claude:aa66d130-b696-4fb3-9df7-666ffe5ae6d5",
+     "index": 0,
+     "role": "user",
+     "content": "Can I size a sidebar by its container?",
+     "createdAt": 1772883720000
+    },
+    {
+     "id": "claude:aa66d130-b696-4fb3-9df7-666ffe5ae6d5#1",
+     "conversationId": "claude:aa66d130-b696-4fb3-9df7-666ffe5ae6d5",
+     "index": 1,
+     "role": "assistant",
+     "content": "Yes. Set `container-type: inline-size` on the parent and use `@container (min-width: 40rem)` for the layout change.",
+     "createdAt": 1772884920000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "claude:f519f70a-0149-4a66-98ab-b12324343188",
+   "assistant": "claude",
+   "externalId": "f519f70a-0149-4a66-98ab-b12324343188",
+   "title": "Italian phrases for a rental car pickup",
+   "url": "https://claude.ai/chat/f519f70a-0149-4a66-98ab-b12324343188",
+   "createdAt": 1770291720000,
+   "updatedAt": 1770292920000,
+   "savedAt": 1770293040000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "travel"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "id": "claude:f519f70a-0149-4a66-98ab-b12324343188#0",
+     "conversationId": "claude:f519f70a-0149-4a66-98ab-b12324343188",
+     "index": 0,
+     "role": "user",
+     "content": "What should I say at the counter?",
+     "createdAt": 1770291720000
+    },
+    {
+     "id": "claude:f519f70a-0149-4a66-98ab-b12324343188#1",
+     "conversationId": "claude:f519f70a-0149-4a66-98ab-b12324343188",
+     "index": 1,
+     "role": "assistant",
+     "content": "Ask about the franchigia (excess) and whether the car has a ZTL permit. Check the fuel type before leaving.",
+     "createdAt": 1770292920000,
+     "model": "claude-sonnet-4-5"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt:489e4ae1-54cd-4deb-9c2f-04a7780b850d",
+   "assistant": "chatgpt",
+   "externalId": "489e4ae1-54cd-4deb-9c2f-04a7780b850d",
+   "title": "Naming a small developer tool",
+   "url": "https://chatgpt.com/c/489e4ae1-54cd-4deb-9c2f-04a7780b850d",
+   "createdAt": 1766835720000,
+   "updatedAt": 1766836920000,
+   "savedAt": 1766837040000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "writing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "model": "gpt-5",
+   "messages": [
+    {
+     "id": "chatgpt:489e4ae1-54cd-4deb-9c2f-04a7780b850d#0",
+     "conversationId": "chatgpt:489e4ae1-54cd-4deb-9c2f-04a7780b850d",
+     "index": 0,
+     "role": "user",
+     "content": "Give me ten names that sound calm and trustworthy.",
+     "createdAt": 1766835720000
+    },
+    {
+     "id": "chatgpt:489e4ae1-54cd-4deb-9c2f-04a7780b850d#1",
+     "conversationId": "chatgpt:489e4ae1-54cd-4deb-9c2f-04a7780b850d",
+     "index": 1,
+     "role": "assistant",
+     "content": "Keep it short, concrete and easy to type. A vault, a ledger or a shelf all suggest quiet ownership.",
+     "createdAt": 1766836920000,
+     "model": "gpt-5"
+    }
+   ]
+  },
+  {
+   "id": "grok:6513270e-269e-4d37-b2a7-4de452e6b438",
+   "assistant": "grok",
+   "externalId": "6513270e-269e-4d37-b2a7-4de452e6b438",
+   "title": "Redis sidecar on a Docker Compose network",
+   "url": "https://grok.com/c/6513270e-269e-4d37-b2a7-4de452e6b438",
+   "createdAt": 1795943520000,
+   "updatedAt": 1795943700000,
+   "savedAt": 1795943820000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "docker",
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "grok:6513270e-269e-4d37-b2a7-4de452e6b438#0",
+     "conversationId": "grok:6513270e-269e-4d37-b2a7-4de452e6b438",
+     "index": 0,
+     "role": "user",
+     "content": "I want a Redis cache next to my web service in docker compose, but only the web service should be able to reach it. How do I set up the network so Redis is not exposed on my machine?",
+     "createdAt": 1795943520000
+    },
+    {
+     "id": "grok:6513270e-269e-4d37-b2a7-4de452e6b438#1",
+     "conversationId": "grok:6513270e-269e-4d37-b2a7-4de452e6b438",
+     "index": 1,
+     "role": "assistant",
+     "content": "Put both services on a private compose network and publish no ports for Redis. Compose creates DNS names from service names, so the web container reaches it at `redis:6379`.\n\n```yaml\nservices:\n  web:\n    build: .\n    ports: [\"8080:8080\"]\n    environment:\n      REDIS_URL: redis://redis:6379/0\n    networks: [cache]\n  redis:\n    image: redis:7-alpine\n    command: [\"redis-server\", \"--save\", \"\", \"--appendonly\", \"no\"]\n    networks: [cache]\n\nnetworks:\n  cache:\n    internal: true\n```\n\n`internal: true` also blocks outbound traffic from that network. If web needs the internet, give it a second network (the default one) and keep Redis only on `cache`.",
+     "createdAt": 1795943640000
+    }
+   ]
+  },
+  {
+   "id": "grok:d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+   "assistant": "grok",
+   "externalId": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+   "title": "Probability puzzle: two children",
+   "url": "https://grok.com/c/d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+   "createdAt": 1775932920000,
+   "updatedAt": 1775933100000,
+   "savedAt": 1775933220000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "grok:d23f0824-128b-4f33-8c5c-7fd0a6a3a450#0",
+     "conversationId": "grok:d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+     "index": 0,
+     "role": "user",
+     "content": "A family has two children. At least one is a girl. What is the probability both are girls? My friend says 1/2 and I say 1/3.",
+     "createdAt": 1775932920000
+    },
+    {
+     "id": "grok:d23f0824-128b-4f33-8c5c-7fd0a6a3a450#1",
+     "conversationId": "grok:d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+     "index": 1,
+     "role": "assistant",
+     "content": "You are right: 1/3.\n\nList the equally likely outcomes by birth order: GG, GB, BG, BB. Knowing at least one is a girl removes BB, which leaves three outcomes, and only GG has two girls.\n\nYour friend answers a different question: \"the older child is a girl, what is the chance the younger is too?\" That one is 1/2, because the two births are independent. The wording \"at least one\" is what changes the answer.",
+     "createdAt": 1775933040000
+    }
+   ]
+  },
+  {
+   "id": "grok:9531985d-5d9d-49f8-9818-e811892f902b",
+   "assistant": "grok",
+   "externalId": "9531985d-5d9d-49f8-9818-e811892f902b",
+   "title": "Gift ideas for a hiking dad",
+   "url": "https://grok.com/c/9531985d-5d9d-49f8-9818-e811892f902b",
+   "createdAt": 1768680420000,
+   "updatedAt": 1768680600000,
+   "savedAt": 1768680720000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "travel"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "grok:9531985d-5d9d-49f8-9818-e811892f902b#0",
+     "conversationId": "grok:9531985d-5d9d-49f8-9818-e811892f902b",
+     "index": 0,
+     "role": "user",
+     "content": "Give me five gift ideas for my dad who hikes every weekend. Budget around 60 euros.",
+     "createdAt": 1768680420000
+    },
+    {
+     "id": "grok:9531985d-5d9d-49f8-9818-e811892f902b#1",
+     "conversationId": "grok:9531985d-5d9d-49f8-9818-e811892f902b",
+     "index": 1,
+     "role": "assistant",
+     "content": "Five ideas that fit the budget:\n\n1. **Merino hiking socks**, two pairs. Always used, rarely bought for oneself.\n2. **A compact headlamp** with a rechargeable battery for early starts.\n3. **A folding trekking cushion** that doubles as a seat on breaks.\n4. **A printed trail map** of his favourite region, framed.\n5. **A small thermos** that keeps tea hot for six hours.\n\nIf you can only pick one, go with the socks and add a handwritten note with a trail you want to walk together.",
+     "createdAt": 1768680540000
+    }
+   ]
+  },
+  {
+   "id": "grok:36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+   "assistant": "grok",
+   "externalId": "36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+   "title": "Python config with dataclasses",
+   "url": "https://grok.com/c/36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+   "createdAt": 1784644320000,
+   "updatedAt": 1784644500000,
+   "savedAt": 1784644620000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "grok:36f675cc-81e7-4ef5-a8e2-5d940ed90475#0",
+     "conversationId": "grok:36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+     "index": 0,
+     "role": "user",
+     "content": "What is a clean way to load a small YAML-like config into typed Python objects without pulling in a big library?",
+     "createdAt": 1784644320000
+    },
+    {
+     "id": "grok:36f675cc-81e7-4ef5-a8e2-5d940ed90475#1",
+     "conversationId": "grok:36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+     "index": 1,
+     "role": "assistant",
+     "content": "Use a frozen dataclass and a tiny loader that fills defaults and rejects unknown keys.\n\n```python\nfrom dataclasses import dataclass, fields\nimport json\n\n@dataclass(frozen=True)\nclass Config:\n    host: str = \"127.0.0.1\"\n    port: int = 8000\n    debug: bool = False\n\ndef load(path: str) -> Config:\n    with open(path) as f:\n        raw = json.load(f)\n    known = {f.name for f in fields(Config)}\n    extra = set(raw) - known\n    if extra:\n        raise ValueError(f\"unknown keys: {sorted(extra)}\")\n    return Config(**raw)\n```\n\nFrozen means nothing mutates it after startup, and the unknown-key check catches typos early.",
+     "createdAt": 1784644440000
+    }
+   ]
+  },
+  {
+   "id": "deepseek:6b0d549b-6f03-475a-9600-a35a099950d8",
+   "assistant": "deepseek",
+   "externalId": "6b0d549b-6f03-475a-9600-a35a099950d8",
+   "title": "Custom bridge network with a fixed subnet in Docker Compose",
+   "url": "https://chat.deepseek.com/a/chat/s/6b0d549b-6f03-475a-9600-a35a099950d8",
+   "createdAt": 1795710120000,
+   "updatedAt": 1795710300000,
+   "savedAt": 1795710420000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "docker",
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "deepseek:6b0d549b-6f03-475a-9600-a35a099950d8#0",
+     "conversationId": "deepseek:6b0d549b-6f03-475a-9600-a35a099950d8",
+     "index": 0,
+     "role": "user",
+     "content": "I need my docker compose services to get predictable IP addresses on their own bridge network. How do I define the subnet and pin one service to an address?",
+     "createdAt": 1795710120000
+    },
+    {
+     "id": "deepseek:6b0d549b-6f03-475a-9600-a35a099950d8#1",
+     "conversationId": "deepseek:6b0d549b-6f03-475a-9600-a35a099950d8",
+     "index": 1,
+     "role": "assistant",
+     "content": "Declare a bridge network with an IPAM block, then give the service an `ipv4_address`.\n\n```yaml\nservices:\n  app:\n    image: myorg/app:1.4\n    networks:\n      appnet:\n        ipv4_address: 172.28.0.10\n  worker:\n    image: myorg/worker:1.4\n    networks: [appnet]\n\nnetworks:\n  appnet:\n    driver: bridge\n    ipam:\n      config:\n        - subnet: 172.28.0.0/24\n          gateway: 172.28.0.1\n```\n\nPick a subnet that does not overlap with your VPN or other Docker networks (`docker network ls` and `docker network inspect` show what is taken). Usually service names are enough, so use fixed addresses only when something outside compose needs them.",
+     "createdAt": 1795710240000
+    }
+   ]
+  },
+  {
+   "id": "deepseek:8d116ece-1738-47d9-bd9c-172411e20b8f",
+   "assistant": "deepseek",
+   "externalId": "8d116ece-1738-47d9-bd9c-172411e20b8f",
+   "title": "Short proof that the square root of 2 is irrational",
+   "url": "https://chat.deepseek.com/a/chat/s/8d116ece-1738-47d9-bd9c-172411e20b8f",
+   "createdAt": 1771708620000,
+   "updatedAt": 1771708800000,
+   "savedAt": 1771708920000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "deepseek:8d116ece-1738-47d9-bd9c-172411e20b8f#0",
+     "conversationId": "deepseek:8d116ece-1738-47d9-bd9c-172411e20b8f",
+     "index": 0,
+     "role": "user",
+     "content": "Give me a short, clean proof that sqrt(2) is irrational.",
+     "createdAt": 1771708620000
+    },
+    {
+     "id": "deepseek:8d116ece-1738-47d9-bd9c-172411e20b8f#1",
+     "conversationId": "deepseek:8d116ece-1738-47d9-bd9c-172411e20b8f",
+     "index": 1,
+     "role": "assistant",
+     "content": "Assume sqrt(2) = a/b in lowest terms, with integers a and b.\n\n1. Squaring gives 2b² = a², so a² is even, hence a is even. Write a = 2k.\n2. Then 2b² = 4k², so b² = 2k², and b² is even, hence b is even.\n3. Now a and b are both even, which contradicts \"lowest terms\".\n\nSo no such fraction exists, and sqrt(2) is irrational.",
+     "createdAt": 1771708740000
+    }
+   ]
+  },
+  {
+   "id": "deepseek:90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+   "assistant": "deepseek",
+   "externalId": "90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+   "title": "Reading notes template for non-fiction books",
+   "url": "https://chat.deepseek.com/a/chat/s/90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+   "createdAt": 1778316720000,
+   "updatedAt": 1778316900000,
+   "savedAt": 1778317020000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "writing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "deepseek:90c192cf-d3ac-44af-8f21-ddb66cad4a26#0",
+     "conversationId": "deepseek:90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+     "index": 0,
+     "role": "user",
+     "content": "Can you design a one-page reading notes template for non-fiction books? I always forget what I read after a month.",
+     "createdAt": 1778316720000
+    },
+    {
+     "id": "deepseek:90c192cf-d3ac-44af-8f21-ddb66cad4a26#1",
+     "conversationId": "deepseek:90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+     "index": 1,
+     "role": "assistant",
+     "content": "Here is a template that takes about ten minutes per book:\n\n```markdown\n# Title, Author (year)\n\n**One sentence:** what is the book about?\n\n## Three ideas worth keeping\n1.\n2.\n3.\n\n## Quotes (with page numbers)\n- \n\n## Disagreements and questions\n- \n\n## One thing I will do differently\n- \n```\n\nThe last section is the important one. Notes that end in an action get reread, and the \"disagreements\" part forces you to read actively. Review the one-sentence line again after a week and after a month.",
+     "createdAt": 1778316840000
+    }
+   ]
+  },
+  {
+   "id": "deepseek:a170b338-3926-4059-b28c-105d1fb17c23",
+   "assistant": "deepseek",
+   "externalId": "a170b338-3926-4059-b28c-105d1fb17c23",
+   "title": "Splitting a monthly budget 50/30/20",
+   "url": "https://chat.deepseek.com/a/chat/s/a170b338-3926-4059-b28c-105d1fb17c23",
+   "createdAt": 1789327920000,
+   "updatedAt": 1789328100000,
+   "savedAt": 1789328220000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "pricing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "deepseek:a170b338-3926-4059-b28c-105d1fb17c23#0",
+     "conversationId": "deepseek:a170b338-3926-4059-b28c-105d1fb17c23",
+     "index": 0,
+     "role": "user",
+     "content": "Explain the 50/30/20 budget rule and when it does not work.",
+     "createdAt": 1789327920000
+    },
+    {
+     "id": "deepseek:a170b338-3926-4059-b28c-105d1fb17c23#1",
+     "conversationId": "deepseek:a170b338-3926-4059-b28c-105d1fb17c23",
+     "index": 1,
+     "role": "assistant",
+     "content": "The rule splits take-home pay into **50% needs** (rent, food, transport), **30% wants** and **20% savings or debt repayment**.\n\nIt breaks down when:\n\n- Housing alone takes more than 40% of your income, common in expensive cities.\n- You have high-interest debt, where 20% is too little.\n- Income is irregular, so percentages move every month.\n\nIn those cases keep the order of priorities and change the numbers. For example 60/20/20, or fix the savings amount first and fit the rest around it.",
+     "createdAt": 1789328040000
+    }
+   ]
+  },
+  {
+   "id": "kimi:dzdoc9is0j8ht9lgmxg9",
+   "assistant": "kimi",
+   "externalId": "dzdoc9is0j8ht9lgmxg9",
+   "title": "External Docker Compose network shared by two projects",
+   "url": "https://www.kimi.com/chat/dzdoc9is0j8ht9lgmxg9",
+   "createdAt": 1795520520000,
+   "updatedAt": 1795520700000,
+   "savedAt": 1795520820000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [
+    "docker",
+    "devops"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "kimi:dzdoc9is0j8ht9lgmxg9#0",
+     "conversationId": "kimi:dzdoc9is0j8ht9lgmxg9",
+     "index": 0,
+     "role": "user",
+     "content": "I have two separate docker compose projects, a frontend and an api. How can they talk to each other over a shared network without merging the files?",
+     "createdAt": 1795520520000
+    },
+    {
+     "id": "kimi:dzdoc9is0j8ht9lgmxg9#1",
+     "conversationId": "kimi:dzdoc9is0j8ht9lgmxg9",
+     "index": 1,
+     "role": "assistant",
+     "content": "Create the network once outside compose, then mark it `external` in both projects.\n\n```bash\ndocker network create shared-net\n```\n\n```yaml\n# api/compose.yaml\nservices:\n  api:\n    image: myorg/api:2.0\n    networks: [shared]\n\nnetworks:\n  shared:\n    external: true\n    name: shared-net\n```\n\n```yaml\n# frontend/compose.yaml\nservices:\n  web:\n    image: myorg/web:2.0\n    environment:\n      API_URL: http://api:3000\n    networks: [shared]\n\nnetworks:\n  shared:\n    external: true\n    name: shared-net\n```\n\nNow `web` resolves `api` by service name. Watch for name clashes: if two projects both have a service called `api`, add a `network aliases` entry with a unique alias for each one.",
+     "createdAt": 1795520640000
+    }
+   ]
+  },
+  {
+   "id": "kimi:edn581u33xtplpft75v2",
+   "assistant": "kimi",
+   "externalId": "edn581u33xtplpft75v2",
+   "title": "Phrasebook for a week in Lisbon",
+   "url": "https://www.kimi.com/chat/edn581u33xtplpft75v2",
+   "createdAt": 1782728820000,
+   "updatedAt": 1782729000000,
+   "savedAt": 1782729120000,
+   "messageCount": 2,
+   "folderId": "f-research",
+   "tags": [
+    "travel"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "kimi:edn581u33xtplpft75v2#0",
+     "conversationId": "kimi:edn581u33xtplpft75v2",
+     "index": 0,
+     "role": "user",
+     "content": "I am going to Lisbon for a week. Give me 10 polite Portuguese phrases for restaurants and shops.",
+     "createdAt": 1782728820000
+    },
+    {
+     "id": "kimi:edn581u33xtplpft75v2#1",
+     "conversationId": "kimi:edn581u33xtplpft75v2",
+     "index": 1,
+     "role": "assistant",
+     "content": "Ten phrases, with a rough pronunciation hint:\n\n1. Bom dia / Boa tarde: good morning / good afternoon\n2. Por favor, uma mesa para dois: a table for two, please\n3. A conta, por favor: the bill, please\n4. Tem uma opção vegetariana?: do you have a vegetarian option?\n5. Quanto custa?: how much is it?\n6. Posso pagar com cartão?: can I pay by card?\n7. Só estou a ver, obrigado: just looking, thanks\n8. Desculpe, não percebo: sorry, I do not understand\n9. Fala inglês?: do you speak English?\n10. Obrigado (said by a man) / Obrigada (by a woman): thank you\n\nStarting with a greeting before any question is the biggest politeness win.",
+     "createdAt": 1782728940000
+    }
+   ]
+  },
+  {
+   "id": "kimi:seh60kvj50ce9uvw53ef",
+   "assistant": "kimi",
+   "externalId": "seh60kvj50ce9uvw53ef",
+   "title": "Choosing between a CSV and SQLite for a small tool",
+   "url": "https://www.kimi.com/chat/seh60kvj50ce9uvw53ef",
+   "createdAt": 1773925620000,
+   "updatedAt": 1773925800000,
+   "savedAt": 1773925920000,
+   "messageCount": 2,
+   "folderId": "f-side",
+   "tags": [],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "kimi:seh60kvj50ce9uvw53ef#0",
+     "conversationId": "kimi:seh60kvj50ce9uvw53ef",
+     "index": 0,
+     "role": "user",
+     "content": "I am building a small command line tool that stores a few thousand records. CSV or SQLite?",
+     "createdAt": 1773925620000
+    },
+    {
+     "id": "kimi:seh60kvj50ce9uvw53ef#1",
+     "conversationId": "kimi:seh60kvj50ce9uvw53ef",
+     "index": 1,
+     "role": "assistant",
+     "content": "For a few thousand records, **SQLite** is usually the better pick once you need more than appending rows.\n\n- Use **CSV** if people open the file in a spreadsheet, you only append, and you read it all at once.\n- Use **SQLite** if you search or filter, update single rows, or need several runs not to corrupt the file.\n\n```python\nimport sqlite3\n\ndb = sqlite3.connect(\"records.db\")\ndb.execute(\"CREATE TABLE IF NOT EXISTS item (id INTEGER PRIMARY KEY, name TEXT, qty INTEGER)\")\nwith db:\n    db.execute(\"INSERT INTO item (name, qty) VALUES (?, ?)\", (\"bolt\", 40))\n```\n\nThe standard library already includes it, so there is no new dependency.",
+     "createdAt": 1773925740000
+    }
+   ]
+  },
+  {
+   "id": "kimi:r4edt2sywb3wkh5dnsip",
+   "assistant": "kimi",
+   "externalId": "r4edt2sywb3wkh5dnsip",
+   "title": "Writing a polite reminder email",
+   "url": "https://www.kimi.com/chat/r4edt2sywb3wkh5dnsip",
+   "createdAt": 1791481620000,
+   "updatedAt": 1791481800000,
+   "savedAt": 1791481920000,
+   "messageCount": 2,
+   "folderId": "f-client",
+   "tags": [
+    "writing"
+   ],
+   "pinned": false,
+   "sources": [
+    "capture"
+   ],
+   "messages": [
+    {
+     "id": "kimi:r4edt2sywb3wkh5dnsip#0",
+     "conversationId": "kimi:r4edt2sywb3wkh5dnsip",
+     "index": 0,
+     "role": "user",
+     "content": "Help me write a friendly reminder to a client who has not replied to my invoice in two weeks.",
+     "createdAt": 1791481620000
+    },
+    {
+     "id": "kimi:r4edt2sywb3wkh5dnsip#1",
+     "conversationId": "kimi:r4edt2sywb3wkh5dnsip",
+     "index": 1,
+     "role": "assistant",
+     "content": "Here is a short version that stays warm and gives a clear next step:\n\n> Subject: Quick check on invoice 2026-041\n>\n> Hi Sam, I hope the week is going well. I wanted to make sure my invoice from the 25th reached you. If anything is unclear, I am happy to adjust or resend it. Would you be able to confirm a payment date by Friday?\n>\n> Thank you, and have a good day.\n\nTips: keep one request per email, name the date you need an answer, and send the second reminder by phone if this one also gets no reply.",
+     "createdAt": 1791481740000
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to move ChatGPT chats into Obsidian (3 ways)</title>
+<meta name="description" content="Save ChatGPT chats as Markdown notes in Obsidian: copy one chat, convert your whole export with a free script, or bulk export a vault with Hindshelf Pro.">
+<link rel="canonical" href="https://hindshelf.github.io/guides/chatgpt-to-obsidian">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hindshelf">
+<meta property="og:title" content="How to move ChatGPT chats into Obsidian (3 ways)">
+<meta property="og:description" content="Save ChatGPT chats as Markdown notes in Obsidian: copy one chat, convert your whole export with a free script, or bulk export a vault with Hindshelf Pro.">
+<meta property="og:url" content="https://hindshelf.github.io/guides/chatgpt-to-obsidian">
+<meta property="og:image" content="https://hindshelf.github.io/assets/og.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta property="og:image:alt" content="Hindshelf: Every AI chat you've ever had, in one place. Your AI chats from six assistants, on your device.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to move ChatGPT chats into Obsidian (3 ways)">
+<meta name="twitter:description" content="Save ChatGPT chats as Markdown notes in Obsidian: copy one chat, convert your whole export with a free script, or bulk export a vault with Hindshelf Pro.">
+<meta name="twitter:image" content="https://hindshelf.github.io/assets/og.png">
+<meta name="twitter:image:alt" content="Hindshelf: Every AI chat you've ever had, in one place. Your AI chats from six assistants, on your device.">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to move ChatGPT chats into Obsidian","description":"Save ChatGPT chats as Markdown notes in Obsidian: copy one chat, convert your whole export with a free script, or bulk export a vault with Hindshelf Pro.","image":"https://hindshelf.github.io/assets/og.png","datePublished":"2026-12-02","dateModified":"2026-12-02","mainEntityOfPage":"https://hindshelf.github.io/guides/chatgpt-to-obsidian","author":{"@type":"Organization","name":"Hindshelf","url":"https://hindshelf.github.io/"},"publisher":{"@type":"Organization","name":"Hindshelf","url":"https://hindshelf.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hindshelf","item":"https://hindshelf.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://hindshelf.github.io/#guides"},{"@type":"ListItem","position":3,"name":"ChatGPT to Obsidian","item":"https://hindshelf.github.io/guides/chatgpt-to-obsidian"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/" aria-label="Hindshelf, home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bm-plate" width="32" height="32" rx="9"/><circle class="bm-face" cx="16" cy="16" r="10.2"/><circle class="bm-hole" cx="16" cy="13.9" r="2.7"/><path class="bm-hole" d="M14.5 15.4h3l1 6.2h-5z"/></svg><span>Hindshelf</span></a>
+<nav class="nav" aria-label="Main">
+<a href="/#how">How it works</a>
+<a href="/#features">Features</a>
+<a href="/#privacy">Privacy</a>
+<a href="/#pricing">Pricing</a>
+<a href="/#guides">Guides</a>
+<a href="/support">Support</a>
+</nav>
+<a class="btn btn-sm header-cta" href="https://chromewebstore.google.com/detail/jgpokdmpgaigbcfmfmcgfjeieebfjjbc">Add to Chrome</a>
+</div>
+</header>
+<main id="main">
+<div class="wrap page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Hindshelf</a> / <a href="/#guides">Guides</a> / ChatGPT to Obsidian</nav>
+<p class="caps">Guide</p>
+<h1>How to move ChatGPT chats into Obsidian</h1>
+<p class="standfirst">An Obsidian vault is just a folder of Markdown files, so getting a ChatGPT conversation into it means turning the chat into a <code>.md</code> file and putting that file in the folder. Here are three ways, from a single chat to your whole history. The first two need nothing from us.</p>
+<p class="meta-line">Checked on 3 November 2026. The same approach works for Claude and Gemini chats once they are Markdown.</p>
+
+<div class="prose">
+
+<div class="callout">
+<span class="caps">Pick a way</span>
+<p><strong>One chat now:</strong> copy and paste (way 1). <strong>Everything you have ever written, free:</strong> a short script (way 2). <strong>All three assistants, searchable first, one click to a vault:</strong> Hindshelf Pro (way 3).</p>
+</div>
+
+<h2>Way 1: copy a single chat</h2>
+<ol class="steps-list">
+<li>
+<h3>Copy the answer</h3>
+<p>In ChatGPT, use the copy button under a reply. It copies the reply as Markdown, so headings, lists, tables and code blocks keep their formatting. To keep your question too, select and copy the whole conversation instead.</p>
+</li>
+<li>
+<h3>Create a note</h3>
+<p>In Obsidian, make a new note in the folder you want (for example <code>AI Chats</code>) and paste. Name the note after the topic.</p>
+</li>
+<li>
+<h3>Add properties</h3>
+<p>Obsidian reads YAML at the very top of a note as properties. A small header makes chats filterable later:</p>
+<pre><code>---
+title: "Fix Docker Compose networking"
+date: 2026-10-29
+source: chatgpt
+tags: [ai-chat, chatgpt]
+---</code></pre>
+</li>
+</ol>
+<p>This is fine for a handful of chats and tedious beyond that.</p>
+
+<h2>Way 2: convert your whole export with a free script</h2>
+<p>Request your <a href="/guides/export-chatgpt-history">ChatGPT export</a> first. Then:</p>
+<ol class="steps-list">
+<li>
+<h3>Unzip the export</h3>
+<p>Unzip it into a folder, for example <code>chatgpt-export</code>. You should see <code>conversations.json</code>, or several <code>conversations-000.json</code>-style files for large accounts.</p>
+</li>
+<li>
+<h3>Save the script</h3>
+<p>Save the script below as <code>chatgpt-to-markdown.py</code> (or <a href="/assets/chatgpt-to-markdown.py">download it</a>). It needs Python 3. On macOS, running <code>python3</code> may first offer to install Apple&rsquo;s Command Line Tools; on Windows, install it from python.org; most Linux systems include it. The script uses only the standard library. Nothing is uploaded; everything happens on your computer.</p>
+</li>
+<li>
+<h3>Run it</h3>
+<pre><code>python3 chatgpt-to-markdown.py chatgpt-export "ChatGPT Notes"</code></pre>
+<p>The first argument is the unzipped folder, the second is where the notes go. You get one file per conversation, named like <code>2026-10-29 Fix Docker Compose networking.md</code>, each with YAML properties and <code>### You</code> and <code>### ChatGPT</code> sections.</p>
+</li>
+<li>
+<h3>Move the folder into your vault</h3>
+<p>Copy the output folder into your vault (or in Obsidian choose <strong>Open folder as vault</strong> to make a new vault from it). Obsidian indexes the notes automatically.</p>
+</li>
+</ol>
+
+<pre><code>#!/usr/bin/env python3
+"""Turn a ChatGPT export into one Markdown file per conversation (for Obsidian or any notes app).
+
+Usage:   python3 chatgpt-to-markdown.py &lt;folder with the unzipped export&gt; &lt;output folder&gt;
+Reads:   conversations.json, or conversations-000.json, conversations-001.json, ... (any depth).
+Writes:  &lt;output&gt;/&lt;YYYY-MM-DD&gt; &lt;title&gt;.md, each with YAML properties and "You" / "ChatGPT" sections.
+Only the Python standard library is used. Nothing is uploaded anywhere.
+"""
+import json, re, sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+def safe_name(text):
+    text = re.sub(r'[\\/:*?"&lt;&gt;|#^\[\]\x00-\x1f]', " ", text or "Untitled")
+    text = re.sub(r"\s+", " ", text).strip(" .")
+    return (text or "Untitled")[:100].rstrip(" .")
+
+
+def messages(conv):
+    """Walk from current_node up through the parents, then reverse: the branch you actually see."""
+    mapping, node, chain, seen = conv.get("mapping") or {}, conv.get("current_node"), [], set()
+    while node and node not in seen:
+        seen.add(node)
+        item = mapping.get(node) or {}
+        chain.append(item.get("message"))
+        node = item.get("parent")
+    for msg in reversed(chain):
+        if not msg or (msg.get("metadata") or {}).get("is_visually_hidden_from_conversation"):
+            continue
+        role = (msg.get("author") or {}).get("role")
+        content = msg.get("content") or {}
+        if role not in ("user", "assistant"):
+            continue
+        if content.get("content_type") == "code":
+            text = "```\n" + (content.get("text") or "") + "\n```"
+        else:
+            text = "\n\n".join(p for p in content.get("parts", []) if isinstance(p, str))
+        if text.strip():
+            yield ("You" if role == "user" else "ChatGPT"), text.strip()
+
+
+def main(src, out):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    files = sorted(Path(src).rglob("conversations*.json"))
+    if not files:
+        sys.exit("No conversations*.json found in " + src)
+    seen, count = set(), 0
+    for f in files:
+        for conv in json.loads(f.read_text(encoding="utf-8")):
+            if not isinstance(conv, dict):
+                continue
+            try:
+                ts = float(conv.get("create_time") or conv.get("update_time") or 0)
+                day = datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
+            except (TypeError, ValueError, OverflowError, OSError):
+                day = "0000-00-00"
+            title = conv.get("title") or "Untitled"
+            base, n = f"{day} {safe_name(title)}", 1
+            while base.lower() in seen:
+                n += 1
+                base = f"{day} {safe_name(title)} ({n})"
+            seen.add(base.lower())
+            body = [f"---\ntitle: {json.dumps(title, ensure_ascii=False)}\ndate: {day}\nsource: chatgpt\n---\n", f"# {title}\n"]
+            for who, text in messages(conv):
+                body.append(f"### {who}\n\n{text}\n")
+            (out / (base + ".md")).write_text("\n".join(body), encoding="utf-8")
+            count += 1
+    print(f"Wrote {count} files to {out}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    main(sys.argv[1], sys.argv[2])
+</code></pre>
+
+<p>What the script does and does not do: it follows the branch of each conversation you were actually looking at (ChatGPT stores edits and regenerations as a tree), skips hidden system messages, and writes text and code. Images, uploaded files and tool output are not rendered. Titles are cleaned of characters Obsidian does not allow in file names.</p>
+
+<h2>Way 3: Hindshelf, for all your assistants</h2>
+<p>Hindshelf imports the ChatGPT, Claude and Gemini exports into one local library, so you can search and tidy before anything reaches Obsidian.</p>
+<ol class="steps-list">
+<li>
+<h3>Import your exports</h3>
+<p>Install Hindshelf, then drop each official ZIP or Takeout file into the Import window. It is read in your browser, not uploaded. Full-history import is free.</p>
+</li>
+<li>
+<h3>Pick what to export</h3>
+<p>Open <strong>Export</strong> and choose a scope: all chats, a folder or a tag. Single chats export as Markdown for free; JSON backup is free too.</p>
+</li>
+<li>
+<h3>Choose Obsidian vault (ZIP)</h3>
+<p>Bulk export is part of Pro: $4.99 once, no subscription. Hindshelf writes one note per chat under <code>AI Chats/&lt;Assistant&gt;/&lt;Folder&gt;/</code>, named <code>YYYY-MM-DD Title.md</code>, with YAML properties (title, assistant, created, updated, URL, tags, folder, source) and an <code>AI Chats/Index.md</code> that links every chat with a <code>[[wikilink]]</code>, newest first.</p>
+</li>
+<li>
+<h3>Unzip into your vault</h3>
+<p>Unzip the file into your vault folder. A plain Markdown ZIP (without properties) is also available, for Notion import or any editor.</p>
+</li>
+</ol>
+
+<h2>Tips for a tidy vault</h2>
+<ul>
+<li><strong>Keep AI chats in one folder.</strong> Use a top-level folder such as <code>AI Chats</code> so they do not crowd your own notes, and exclude it from sync or search where you want to.</li>
+<li><strong>Use properties and tags.</strong> Obsidian&rsquo;s Properties view and tag pane make a long list of chats navigable by assistant or date.</li>
+<li><strong>File names are limited.</strong> Obsidian does not allow <code>\ / : * ? " &lt; &gt; |</code> in names, and wikilinks do not like <code>#</code>, <code>^</code>, <code>[</code> or <code>]</code>. Both the script and Hindshelf strip them.</li>
+<li><strong>Link, do not paste.</strong> When a chat produced something you use, make a real note and link the chat as its source.</li>
+<li><strong>Re-export occasionally.</strong> Each export is a full snapshot. Re-running the script on a newer export overwrites notes with the same name, so keep your own edits in separate notes.</li>
+</ul>
+
+<h2>Common problems</h2>
+<h3>Code blocks look wrong</h3>
+<p>Make sure the pasted text is Markdown. If you copied from a rendered page that lost its fences, paste again from the copy button.</p>
+<h3>Two chats have the same title</h3>
+<p>The script and Hindshelf add <code>(2)</code>, <code>(3)</code> and so on to the file name so nothing is overwritten.</p>
+<h3>The script says no conversations found</h3>
+<p>Point it at the folder that contains <code>conversations.json</code> (or the numbered files). It searches inside sub-folders too.</p>
+
+<aside class="cta-soft" aria-labelledby="cta-title">
+<p class="caps">When you have the file</p>
+<h2 id="cta-title">Import into Hindshelf</h2>
+<p>Hindshelf reads your official ChatGPT ZIP, Claude ZIP or Google Takeout (Gemini) file in your browser and puts every chat in one searchable library, next to the others. Full-history import is free. There is no account, and the file is never uploaded. The extension makes no network requests except an optional license check that sends your license key, our store ID and a random device label.</p>
+<div class="row"><a class="btn" href="https://chromewebstore.google.com/detail/jgpokdmpgaigbcfmfmcgfjeieebfjjbc">Add to Chrome</a><a class="btn btn-quiet" href="/#privacy">How the privacy claim is enforced</a></div>
+</aside>
+
+
+<div class="related">
+<h2 class="caps">Related guides</h2>
+<ul>
+<li><a href="/guides/export-chatgpt-history">How to export your ChatGPT history</a></li>
+<li><a href="/guides/export-claude-conversations">How to export your Claude conversations</a></li>
+<li><a href="/guides/google-takeout-gemini-history">How to get your Gemini history from Google Takeout</a></li>
+</ul>
+</div>
+
+</div>
+</div>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="brand" href="/" aria-label="Hindshelf, home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bm-plate" width="32" height="32" rx="9"/><circle class="bm-face" cx="16" cy="16" r="10.2"/><circle class="bm-hole" cx="16" cy="13.9" r="2.7"/><path class="bm-hole" d="M14.5 15.4h3l1 6.2h-5z"/></svg><span>Hindshelf</span></a>
+<p>A private, local library for your ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi chats.</p>
+</div>
+<div>
+<h2>Product</h2>
+<ul>
+<li><a href="/#how">How it works</a></li>
+<li><a href="/#features">Features</a></li>
+<li><a href="/#privacy">Privacy, checkable</a></li>
+<li><a href="/#pricing">Pricing</a></li>
+<li><a href="/#faq">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h2>Guides</h2>
+<ul>
+<li><a href="/guides/export-chatgpt-history">Export ChatGPT history</a></li>
+<li><a href="/guides/export-claude-conversations">Export Claude conversations</a></li>
+<li><a href="/guides/google-takeout-gemini-history">Gemini history via Takeout</a></li>
+<li><a href="/guides/chatgpt-to-obsidian">ChatGPT to Obsidian</a></li>
+</ul>
+</div>
+<div>
+<h2>Company</h2>
+<ul>
+<li><a href="/support">Support</a></li>
+<li><a href="mailto:hindshelf@gmail.com">hindshelf@gmail.com</a></li>
+<li><a href="/privacy">Privacy policy</a></li>
+<li><a href="/terms">Terms</a></li>
+<li><a href="/refund">Refund policy</a></li>
+</ul>
+</div>
+</div>
+<div class="legal-line">
+<p>This website sets no cookies and loads no analytics, fonts or scripts from anywhere else. Payments run through Polar, the merchant of record that handles VAT and sales tax.</p>
+<p>Hindshelf is an independent product, not affiliated with, endorsed by or sponsored by OpenAI, Anthropic, Google, xAI, DeepSeek or Moonshot AI. ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi are trademarks of their respective owners and are used only to describe compatibility.</p>
+<p>&copy; 2026 Hindshelf</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

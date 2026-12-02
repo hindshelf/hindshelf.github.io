@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindshelf: ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi chats in one private library</title>
+<meta name="description" content="Your ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi chats in one private library on your device, with ChatGPT, Claude and Gemini exports imported in full. No account.">
+<link rel="canonical" href="https://hindshelf.github.io/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hindshelf">
+<meta property="og:title" content="Hindshelf: ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi chats in one private library">
+<meta property="og:description" content="Your ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi chats in one private library on your device, with ChatGPT, Claude and Gemini exports imported in full. No account.">
+<meta property="og:url" content="https://hindshelf.github.io/">
+<meta property="og:image" content="https://hindshelf.github.io/assets/og.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta property="og:image:alt" content="Hindshelf: Every AI chat you've ever had, in one place. Your AI chats from six assistants, on your device.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hindshelf: ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi chats in one private library">
+<meta name="twitter:description" content="Your ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi chats in one private library on your device, with ChatGPT, Claude and Gemini exports imported in full. No account.">
+<meta name="twitter:image" content="https://hindshelf.github.io/assets/og.png">
+<meta name="twitter:image:alt" content="Hindshelf: Every AI chat you've ever had, in one place. Your AI chats from six assistants, on your device.">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hindshelf","alternateName":"Hindshelf: Search your AI chat history","description":"Your ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi chats in one private library on your device, with ChatGPT, Claude and Gemini exports imported in full. No account.","applicationCategory":"BrowserApplication","applicationSubCategory":"Chrome extension","operatingSystem":"Chrome 116 or later","browserRequirements":"Requires Google Chrome 116 or later","url":"https://hindshelf.github.io/","image":"https://hindshelf.github.io/assets/og.png","softwareVersion":"1.0.0","inLanguage":"en","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"Live capture, full-history import, browse everything, search over the last 30 days, single-chat export, JSON backup, 25 starred messages, 5 folders and 10 tags.","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pro (lifetime license)","price":"4.99","priceCurrency":"USD","description":"One payment, no subscription: search all history, bulk Obsidian and Markdown export, unlimited folders, tags and starred messages.","availability":"https://schema.org/InStock"}],"installUrl":"https://chromewebstore.google.com/detail/jgpokdmpgaigbcfmfmcgfjeieebfjjbc"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/" aria-label="Hindshelf, home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bm-plate" width="32" height="32" rx="9"/><circle class="bm-face" cx="16" cy="16" r="10.2"/><circle class="bm-hole" cx="16" cy="13.9" r="2.7"/><path class="bm-hole" d="M14.5 15.4h3l1 6.2h-5z"/></svg><span>Hindshelf</span></a>
+<nav class="nav" aria-label="Main">
+<a href="/#how">How it works</a>
+<a href="/#features">Features</a>
+<a href="/#privacy">Privacy</a>
+<a href="/#pricing">Pricing</a>
+<a href="/#guides">Guides</a>
+<a href="/support">Support</a>
+</nav>
+<a class="btn btn-sm header-cta" href="https://chromewebstore.google.com/detail/jgpokdmpgaigbcfmfmcgfjeieebfjjbc">Add to Chrome</a>
+</div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="wrap">
+<h1>Every AI chat you&rsquo;ve ever had, in one place.</h1>
+<p class="lede">Hindshelf puts your ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi chats in one private library on your computer, including your ChatGPT, Claude and Gemini chats from before you installed it.</p>
+<div class="hero-actions">
+<a class="btn" href="https://chromewebstore.google.com/detail/jgpokdmpgaigbcfmfmcgfjeieebfjjbc">Add to Chrome</a>
+<a class="btn btn-quiet" href="#pricing">See pricing</a>
+</div>
+<p class="fine">Free to start. Needs Chrome 116 or later. No account, and your chats stay on your computer. The only network request is an optional license check, explained in <a href="#privacy">Privacy</a>.</p>
+
+<figure class="hero-shot shot">
+<picture>
+<source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="/assets/shot-search-mobile-dark.webp">
+<source media="(max-width: 720px)" srcset="/assets/shot-search-mobile-light.webp">
+<source media="(prefers-color-scheme: dark)" srcset="/assets/shot-search-dark.webp">
+<img src="/assets/shot-search-light.webp" width="1800" height="976" fetchpriority="high" alt="The Hindshelf library searching &ldquo;docker compose network&rdquo;. The sidebar lists all six assistants, matching chats from Kimi, ChatGPT, DeepSeek, Grok and Claude are listed with highlighted snippets, and the best match is open in the reading pane.">
+</picture>
+</figure>
+
+<div class="facts">
+<div>
+<h3>Imports your history</h3>
+<p>Reads the official ChatGPT ZIP, Claude ZIP and Google Takeout (Gemini) into one library. Many chat savers only index chats you open after installing them.</p>
+</div>
+<div>
+<h3>Private, and you can check</h3>
+<p>No account, no backend, no analytics. The extension&rsquo;s Content Security Policy keeps its pages to their own files and allows network connections to one host only, for the optional license check.</p>
+</div>
+<div>
+<h3>Not locked away</h3>
+<p>Single-chat Markdown and PDF export and a JSON backup are free. Pro adds bulk export to an Obsidian vault ZIP or a Markdown ZIP.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section band" id="how">
+<div class="wrap">
+<div class="section-head">
+<h2>How it works</h2>
+<p>Three steps, all on your computer.</p>
+</div>
+<ol class="steps">
+<li>
+<h3>Install</h3>
+<p>Add Hindshelf from the Chrome Web Store. On first run you choose which sites it may read for live capture: chatgpt.com, claude.ai, gemini.google.com, grok.com, chat.deepseek.com and kimi.com. Nothing is read before you say so, and you can pick none.</p>
+</li>
+<li>
+<h3>Import your exports</h3>
+<p>Request the official export from each service, then drop the file into Hindshelf. It is read in your browser and never uploaded. Free includes full-history import.</p>
+<ul>
+<li><a href="/guides/export-chatgpt-history">How to export ChatGPT</a></li>
+<li><a href="/guides/export-claude-conversations">How to export Claude</a></li>
+<li><a href="/guides/google-takeout-gemini-history">How to export Gemini</a></li>
+</ul>
+</li>
+<li>
+<h3>Search and export</h3>
+<p>One library across all six assistants. Search by words or an exact phrase, filter by assistant, folder and tag, read the chat, and take it with you as Markdown, PDF, JSON or an Obsidian vault.</p>
+</li>
+</ol>
+
+<p class="sample-line"><strong>No exports yet? Try the fictional sample library.</strong> Import the <a href="/assets/samples/sample-hindshelf-backup.json">sample Hindshelf backup</a>, or practise with the <a href="/assets/samples/sample-chatgpt-export.zip">sample ChatGPT export</a> and the <a href="/assets/samples/sample-claude-export.zip">sample Claude export</a>. They contain made-up chats only. On Free, search covers the last 30 days, so older sample chats show as hidden matches; browse them, or try Pro.</p>
+
+<div class="gallery">
+<figure class="shot-fig">
+<div class="shot"><picture>
+<source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="/assets/shot-import-mobile-dark.webp">
+<source media="(max-width: 720px)" srcset="/assets/shot-import-mobile-light.webp">
+<source media="(prefers-color-scheme: dark)" srcset="/assets/shot-import-dark.webp">
+<img src="/assets/shot-import-light.webp" width="1800" height="976" loading="lazy" alt="The Hindshelf import window at the preview step: a ChatGPT export was detected, with 642 chats from March 2023 to November 2026, and an Import 642 chats button.">
+</picture></div>
+<figcaption><strong>Bring in the chats from before you installed.</strong>Drop a ChatGPT ZIP, Claude ZIP or Google Takeout file. Hindshelf shows what it found before it imports anything.</figcaption>
+</figure>
+<figure class="shot-fig">
+<div class="shot"><picture>
+<source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="/assets/shot-reader-mobile-dark.webp">
+<source media="(max-width: 720px)" srcset="/assets/shot-reader-mobile-light.webp">
+<source media="(prefers-color-scheme: dark)" srcset="/assets/shot-reader-dark.webp">
+<img src="/assets/shot-reader-light.webp" width="1800" height="976" loading="lazy" alt="The Hindshelf reading view in selection mode: a ChatGPT conversation with the matching question highlighted and the answer starred, two messages picked, and a bar to copy them as Markdown, download them or continue in another assistant.">
+</picture></div>
+<figcaption><strong>Read it, not just find it.</strong>A clean reading view with rendered Markdown, code blocks and a match-by-match jump through the chat.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="section" id="features">
+<div class="wrap">
+<div class="section-head">
+<h2>One library for every assistant.</h2>
+<p>Import the past, keep the present, find anything, and take it with you.</p>
+</div>
+<div class="features">
+<div>
+<h3>Import official exports</h3>
+<p>ChatGPT export ZIP, Claude export ZIP, Google Takeout for Gemini (My Activity, JSON or HTML), and Hindshelf backups. Importing a newer export updates chats you already have instead of duplicating them.</p>
+</div>
+<div>
+<h3>Live capture, only if you want it</h3>
+<p>Chats you open on chatgpt.com, claude.ai, gemini.google.com, grok.com, chat.deepseek.com and kimi.com are saved locally, switchable per site. Off until you consent. Temporary, incognito and private chats are skipped.</p>
+</div>
+<div>
+<h3>Follows your deletions</h3>
+<p>Delete a chat on one of those sites and Hindshelf removes its saved copy too, so a chat you got rid of does not linger. Deletes made in the phone or desktop apps are not seen. Turn it off in Settings to keep every saved chat.</p>
+</div>
+<div>
+<h3>Search with filters and operators</h3>
+<p>Full-text search with exact phrases, typo tolerance and highlighted snippets. Narrow it with the Filters button (date, who wrote it, has code), or type <code>from:me</code>, <code>in:claude</code>, <code>after:2026-03-01</code> or <code>has:code</code>. With no words at all, <code>has:code</code> lists every chat with code.</p>
+</div>
+<div>
+<h3>Search from the address bar</h3>
+<p>Type <code>hs</code>, a space and a few words in Chrome&rsquo;s address bar. Pick a chat title from the list, or press Enter to search the whole library.</p>
+</div>
+<div>
+<h3>Starred messages</h3>
+<p>Star the messages worth keeping and find them in one list, newest first. Free keeps 25 starred messages. Pro has no limit.</p>
+</div>
+<div>
+<h3>Read it, select it, copy it</h3>
+<p>Rendered Markdown, code blocks with Copy buttons and a match-by-match jump through the chat. Select messages to copy them as Markdown or download them as a file.</p>
+</div>
+<div>
+<h3>Continue in another assistant</h3>
+<p>Copies a chat, or the messages you picked, as a short context note and opens a new chat in ChatGPT, Claude, Gemini, Grok, DeepSeek or Kimi. You paste it yourself. Nothing is filled in or sent for you.</p>
+</div>
+<div>
+<h3>Folders, tags and pins</h3>
+<p>Sort chats your way, rename them, pin the ones you return to, and filter by assistant. A Ctrl/Cmd+K palette jumps anywhere from the keyboard.</p>
+</div>
+<div>
+<h3>Export that is not locked away</h3>
+<p>Copy or download one chat as Markdown, print it to PDF, or back up everything as JSON, all free. Pro adds bulk export to an Obsidian vault ZIP (one note per chat, YAML properties, an index of [[wikilinks]]) or a Markdown ZIP.</p>
+</div>
+<div>
+<h3>A backup reminder</h3>
+<p>Your library lives only in this browser, so Hindshelf offers a quiet reminder to save a JSON backup once you have a real library. Snooze it with Later; it never blocks anything.</p>
+</div>
+<div>
+<h3>Year in review</h3>
+<p>A numbers-only look at your year in AI chats: chats, messages, each assistant&rsquo;s share, your busiest day and longest streak. Save it as an image on your computer.</p>
+</div>
+<div>
+<h3>Side panel and full tab</h3>
+<p>Look something up in the side panel next to the AI site you are using, or open the full library in its own tab. Light and dark themes.</p>
+</div>
+</div>
+<div class="pair pair-gap">
+<figure>
+<div class="shot"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="/assets/shot-export-dark.webp">
+<img src="/assets/shot-export-light.webp" width="1360" height="1300" loading="lazy" alt="The Hindshelf export dialog with three formats: Obsidian vault (ZIP), Markdown files (ZIP) and JSON backup, with options for YAML properties and a footer.">
+</picture></div>
+<figcaption><strong>Take it with you.</strong>Obsidian vault ZIP, Markdown ZIP or a JSON backup. The JSON backup is always free.</figcaption>
+</figure>
+<figure>
+<div class="shot"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="/assets/shot-privacy-dark.webp">
+<img src="/assets/shot-privacy-light.webp" width="1360" height="1412" loading="lazy" alt="The Hindshelf Settings dialog: Your data with the chat count, storage in use and the last backup, the Back up now and Restore buttons, and the Privacy section saying chats never leave this browser and the only network request is the optional license check.">
+</picture></div>
+<figcaption><strong>The promise, in the product.</strong>The same plain statement appears in Settings, next to where you would enter a license key.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="section band" id="privacy">
+<div class="wrap">
+<div class="section-head">
+<h2>Private, and you can check.</h2>
+<p>Most privacy pages ask for trust. Hindshelf is built so the browser enforces the rules for the extension&rsquo;s own pages, and you can read the rule yourself.</p>
+</div>
+
+<div class="split">
+<div>
+<h3>What stays on your computer</h3>
+<p>Your library lives in this browser profile&rsquo;s IndexedDB. There is no account to create, no Hindshelf server, no analytics, no telemetry and no remotely hosted code. Imported files are read in your browser, not uploaded.</p>
+
+<h3>The proof: a Content Security Policy</h3>
+<p>Every Chrome extension declares a Content Security Policy in its manifest. Hindshelf&rsquo;s says its own pages, where your library and search live, may load scripts, styles, images and fonts only from the extension itself, and may open network connections only to themselves and one license host. Chrome enforces that for those pages and the background worker. The line that matters most:</p>
+<pre class="csp"><code>connect-src 'self' https://api.polar.sh</code></pre>
+<p>The full policy is <code>default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'none'; frame-src 'none'; connect-src 'self' https://api.polar.sh; base-uri 'none'; form-action 'none'</code>. In practice that means no inline scripts, no scripts, stylesheets, fonts, images or frames loaded from other sites, and no outside connection other than the license host.</p>
+
+<div class="exception">
+<strong class="caps">The one network exception</strong>
+<p>An optional license check. It happens only if you enter a Pro license key. The extension then asks Chrome for permission to reach <code>api.polar.sh</code> and sends your key, our store ID and a random device label (later an activation ID) to Polar, which issues the licenses. It never sends chats. If you never enter a key, the extension never contacts a server.</p>
+</div>
+
+<h3>What the policy does not cover</h3>
+<p>The policy governs the extension&rsquo;s own pages and worker, and it does not govern navigation. The small scripts that read a chat on chatgpt.com, claude.ai, gemini.google.com, grok.com, chat.deepseek.com or kimi.com run inside those sites, and they only message the extension&rsquo;s background worker; they never touch your stored library. Links you click, such as &ldquo;Open in ChatGPT&rdquo;, are ordinary links that open in a new tab; they are not requests made by the extension.</p>
+</div>
+
+<div>
+<h3>Check it yourself</h3>
+<ul class="checks">
+<li><strong>Read the manifest.</strong> Find the extension&rsquo;s ID at <code>chrome://extensions</code>, then open <code>chrome-extension://&lt;id&gt;/manifest.json</code> in a tab and look for <code>content_security_policy</code>.</li>
+<li><strong>Watch the network.</strong> Open Hindshelf, press F12 and use the Network tab. Search, import and export, and nothing goes out.</li>
+<li><strong>See the permissions.</strong> <code>storage</code>, <code>unlimitedStorage</code> and <code>sidePanel</code>. Content scripts run only on chatgpt.com, claude.ai, gemini.google.com, grok.com, chat.deepseek.com, www.kimi.com and www.kimi.ai. No <code>tabs</code>, no scripting, no &ldquo;all sites&rdquo; access.</li>
+<li><strong>Look for the API host.</strong> <code>api.polar.sh</code> is an optional permission, requested only when you activate a key.</li>
+</ul>
+<h3>Careful by default</h3>
+<ul class="checks">
+<li>Live capture is off until you choose it on the welcome screen, and you pick the sites.</li>
+<li>Temporary, incognito and private chats are skipped.</li>
+<li>On the AI sites, Hindshelf looks at your clicks and menu key presses only to notice when you delete a chat. They are never stored or sent, and Hindshelf never clicks, types or sends anything there itself.</li>
+<li>Hindshelf does not run in Incognito windows.</li>
+<li>Payments run through Polar, the merchant of record that handles VAT and sales tax. Hindshelf never sees your card.</li>
+</ul>
+<p class="note">Hindshelf does not add its own encryption to the stored library, so anyone who can use your Chrome profile can read it. Protect your device accordingly. Details are in the <a href="/privacy">privacy policy</a>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="pricing">
+<div class="wrap">
+<div class="section-head">
+<h2>Start free. Pay once if it earns it.</h2>
+<p>Import is free, in full, so you can see your whole history before deciding anything. You can browse every chat on Free. Pro lifts the search window and the folder, tag and star limits, and adds bulk export.</p>
+</div>
+
+<div class="table-wrap">
+<table class="plans">
+<caption>Free compared with Pro</caption>
+<thead>
+<tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Free<small>$0</small></th><th scope="col">Pro<small>$4.99 once</small></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Live capture of chats you open</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Full-history import (ChatGPT, Claude, Gemini)</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Browse every saved chat</th><td>Yes</td><td>Yes</td></tr>
+<tr class="pro-row"><th scope="row">Search</th><td>Chats from the last 30 days</td><td><strong>All history</strong></td></tr>
+<tr><th scope="row">Single-chat export (Markdown, PDF)</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">JSON backup and restore, backup reminder</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Search filters and operators, address-bar search</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Select and copy messages, Continue in another assistant, Year in review</th><td>Yes</td><td>Yes</td></tr>
+<tr class="pro-row"><th scope="row">Bulk export: Obsidian vault ZIP or Markdown ZIP</th><td class="no">Not included</td><td><strong>Yes</strong></td></tr>
+<tr class="pro-row"><th scope="row">Folders</th><td>Up to 5</td><td><strong>Unlimited</strong></td></tr>
+<tr class="pro-row"><th scope="row">Tags</th><td>Up to 10</td><td><strong>Unlimited</strong></td></tr>
+<tr class="pro-row"><th scope="row">Starred messages</th><td>Up to 25</td><td><strong>Unlimited</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">On Free, search covers chats updated in the last 30 days, and Hindshelf tells you how many older matches it is hiding. Nothing is deleted or locked; it is all still there to browse.</p>
+
+<div class="offers">
+<div class="offer">
+<span class="tag">No account</span>
+<h3>Free</h3>
+<p class="price">$0</p>
+<p class="sub">Live capture, full-history import, browsing every chat, search over the last 30 days, single-chat export and JSON backup.</p>
+<a class="btn btn-quiet" href="https://chromewebstore.google.com/detail/jgpokdmpgaigbcfmfmcgfjeieebfjjbc">Add to Chrome</a>
+</div>
+<div class="offer best">
+<span class="tag">Lifetime</span>
+<h3>Pro</h3>
+<p class="price">$4.99<span> once</span></p>
+<p class="sub">Search all history, bulk export, unlimited folders, tags and starred messages. One payment, no subscription.</p>
+<a class="btn" href="https://example.com/TODO-polar-checkout-pro">Get Pro for $4.99</a>
+</div>
+</div>
+<p class="note">Payments run through Polar, the merchant of record that handles VAT and sales tax. Polar emails you a license key; paste it into Hindshelf&rsquo;s Settings. Pro has a 14-day refund, no questions asked (<a href="/refund">refund policy</a>). If you refund, nothing is deleted and Free keeps working.</p>
+</div>
+</section>
+
+<section class="section band" id="faq">
+<div class="wrap">
+<div class="section-head">
+<h2>Questions, answered.</h2>
+</div>
+<div class="faq">
+<details>
+<summary>Does Hindshelf send my chats anywhere?</summary>
+<div class="answer"><p>No. Chats are stored only in your browser profile and never go to us or anyone else. The extension makes no network requests except an optional license check, which happens only after you enter a Pro key and sends the key, our store ID and a random device label to Polar. The extension&rsquo;s Content Security Policy limits its pages to their own files and one network host. See <a href="#privacy">how to check it</a>.</p></div>
+</details>
+<details>
+<summary>What about chats from before I installed it?</summary>
+<div class="answer"><p>Import your official export. Hindshelf reads the ZIP in your browser, so there is no upload. Full-history import is free, so you see the value before deciding on Pro. Our guides walk through the exports for <a href="/guides/export-chatgpt-history">ChatGPT</a>, <a href="/guides/export-claude-conversations">Claude</a> and <a href="/guides/google-takeout-gemini-history">Gemini</a>. Grok, DeepSeek and Kimi have no importer yet; open an older chat on those sites and Hindshelf saves it as you read it.</p></div>
+</details>
+<details>
+<summary>Can it read my chats on the AI sites?</summary>
+<div class="answer"><p>Only where you allow it. On first run you choose the sites, and nothing is read before you do. What it reads is saved to your browser only. Temporary, incognito and private chats are skipped.</p></div>
+</details>
+<details>
+<summary>If I delete a chat on the AI site, does Hindshelf keep it?</summary>
+<div class="answer"><p>No. When you delete a chat on one of the sites in this browser, with saving switched on for that site, Hindshelf removes its copy too, and an open Hindshelf window tells you which chat it removed. It acts only when it is sure: you chose Delete and the chat then left the site&rsquo;s page. Deletes made in the phone or desktop apps, and &ldquo;delete all chats&rdquo; in a site&rsquo;s settings, are not followed. To keep every saved chat instead, open Settings, go to <strong>Saving chats</strong> and turn off <strong>Remove chats you delete on the site</strong>.</p></div>
+</details>
+<details>
+<summary>Which export files does it understand?</summary>
+<div class="answer"><p>The ChatGPT export ZIP (or its <code>conversations.json</code>), the Claude export ZIP, Google Takeout&rsquo;s Gemini Apps activity as <code>MyActivity.json</code> or <code>MyActivity.html</code> (JSON is the more reliable choice), and Hindshelf&rsquo;s own JSON backups. Gemini exports are a flat list of prompts, so Hindshelf groups them into chats by their links, or by time gaps when links are missing, and tells you when boundaries are inferred.</p></div>
+</details>
+<details>
+<summary>Can I continue a chat in another assistant?</summary>
+<div class="answer"><p>Yes, and you stay in control. Choose <strong>Continue in ChatGPT</strong>, <strong>Claude</strong>, <strong>Gemini</strong>, <strong>Grok</strong>, <strong>DeepSeek</strong> or <strong>Kimi</strong> in a chat&rsquo;s menu, or after selecting some messages. Hindshelf copies the chat (or just those messages) as a short context note, then opens that assistant&rsquo;s new-chat page in another tab. You paste the note yourself. Nothing is filled in or sent for you, and Hindshelf does not read that page.</p></div>
+</details>
+<details>
+<summary>What does Year in review include?</summary>
+<div class="answer"><p>The dialog shows how many chats and messages you had, each assistant&rsquo;s share, chats per month, your busiest day and your longest streak, and on screen it also names your longest chat and your first chat of the year. The image you can save is numbers only: it never contains chat titles or text. It is drawn on your computer, and nothing is uploaded or shared for you.</p></div>
+</details>
+<details>
+<summary>Can I leave? Is my data locked in?</summary>
+<div class="answer"><p>No lock-in. Single-chat Markdown and PDF export and a full JSON backup are free. Pro adds bulk export to an Obsidian vault ZIP or a Markdown ZIP.</p></div>
+</details>
+<details>
+<summary>What does Free search cover?</summary>
+<div class="answer"><p>Chats updated in the last 30 days, with all the filters and operators. You can still browse every chat, and Hindshelf shows how many older matches are hidden and the titles of a few of them. Pro searches all history.</p></div>
+</details>
+<details>
+<summary>Why do I have to reload open tabs after installing?</summary>
+<div class="answer"><p>Chrome does not add extensions to tabs that were already open. Reload any open ChatGPT, Claude, Gemini, Grok, DeepSeek or Kimi tab once. See <a href="/support">support</a> for other common fixes.</p></div>
+</details>
+<details>
+<summary>What happens if the AI sites change?</summary>
+<div class="answer"><p>Live capture reads each site&rsquo;s page layout, which the sites can change without notice. If capture breaks after an update, importing your official export still works, and we fix capture as quickly as we can. Write to <a href="mailto:hindshelf@gmail.com">hindshelf@gmail.com</a>.</p></div>
+</details>
+<details>
+<summary>What happens if I uninstall?</summary>
+<div class="answer"><p>Your saved chats are removed with the extension, because they live in the browser profile. Make a JSON backup first if you want to keep a copy.</p></div>
+</details>
+<details>
+<summary>Which browsers are supported?</summary>
+<div class="answer"><p>Hindshelf is a Chrome extension and needs Chrome 116 or later. Other browsers are not supported yet.</p></div>
+</details>
+<details>
+<summary>Is it affiliated with OpenAI, Anthropic, Google, xAI, DeepSeek or Moonshot AI?</summary>
+<div class="answer"><p>No. Hindshelf is an independent product. ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi are trademarks of their respective owners and are used only to describe compatibility.</p></div>
+</details>
+</div>
+</div>
+</section>
+
+<section class="section band" id="guides">
+<div class="wrap">
+<div class="section-head">
+<h2>Get your history out, with or without us.</h2>
+<p>Step-by-step guides that work on their own. Use them to back up your chats even if you never install Hindshelf.</p>
+</div>
+<ul class="guide-list">
+<li><a href="/guides/export-chatgpt-history"><strong>How to export your ChatGPT history</strong><span>Settings, Data controls, Export data. What the ZIP contains and what to do when the email does not arrive.</span></a></li>
+<li><a href="/guides/export-claude-conversations"><strong>How to export your Claude conversations</strong><span>Settings, Privacy, Export data, plus the Team and Enterprise rules.</span></a></li>
+<li><a href="/guides/google-takeout-gemini-history"><strong>How to get your Gemini history from Google Takeout</strong><span>Choose My Activity, Gemini Apps and JSON, and check the 18-month retention setting.</span></a></li>
+<li><a href="/guides/chatgpt-to-obsidian"><strong>How to move ChatGPT chats into Obsidian</strong><span>One chat, your whole history with a free script, or a Pro vault export.</span></a></li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap closing">
+<h2>Make your AI history findable.</h2>
+<p class="lede">Install it, import your exports, and keep all of it in one private place. Free to start.</p>
+<div class="hero-actions">
+<a class="btn" href="https://chromewebstore.google.com/detail/jgpokdmpgaigbcfmfmcgfjeieebfjjbc">Add to Chrome</a>
+<a class="btn btn-quiet" href="#pricing">See pricing</a>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="brand" href="/" aria-label="Hindshelf, home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bm-plate" width="32" height="32" rx="9"/><circle class="bm-face" cx="16" cy="16" r="10.2"/><circle class="bm-hole" cx="16" cy="13.9" r="2.7"/><path class="bm-hole" d="M14.5 15.4h3l1 6.2h-5z"/></svg><span>Hindshelf</span></a>
+<p>A private, local library for your ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi chats.</p>
+</div>
+<div>
+<h2>Product</h2>
+<ul>
+<li><a href="/#how">How it works</a></li>
+<li><a href="/#features">Features</a></li>
+<li><a href="/#privacy">Privacy, checkable</a></li>
+<li><a href="/#pricing">Pricing</a></li>
+<li><a href="/#faq">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h2>Guides</h2>
+<ul>
+<li><a href="/guides/export-chatgpt-history">Export ChatGPT history</a></li>
+<li><a href="/guides/export-claude-conversations">Export Claude conversations</a></li>
+<li><a href="/guides/google-takeout-gemini-history">Gemini history via Takeout</a></li>
+<li><a href="/guides/chatgpt-to-obsidian">ChatGPT to Obsidian</a></li>
+</ul>
+</div>
+<div>
+<h2>Company</h2>
+<ul>
+<li><a href="/support">Support</a></li>
+<li><a href="mailto:hindshelf@gmail.com">hindshelf@gmail.com</a></li>
+<li><a href="/privacy">Privacy policy</a></li>
+<li><a href="/terms">Terms</a></li>
+<li><a href="/refund">Refund policy</a></li>
+</ul>
+</div>
+</div>
+<div class="legal-line">
+<p>This website sets no cookies and loads no analytics, fonts or scripts from anywhere else. Payments run through Polar, the merchant of record that handles VAT and sales tax.</p>
+<p>Hindshelf is an independent product, not affiliated with, endorsed by or sponsored by OpenAI, Anthropic, Google, xAI, DeepSeek or Moonshot AI. ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi are trademarks of their respective owners and are used only to describe compatibility.</p>
+<p>&copy; 2026 Hindshelf</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
